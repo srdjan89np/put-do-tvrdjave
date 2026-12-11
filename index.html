@@ -244,7 +244,13 @@ const THEMES={
   tvrdjava:{sky:['#2a1233','#c4532f'],top:'#7c6f78',topD:'#544a52',dirt:'#4a3f47',dirtD:'#362d34',far:'#4d1f35',near:'#2a1324',stone:'#857880',stoneHi:'#ab9fa6',stoneLo:'#55494f',house:'#6d5f66',roof:'#ff9b2e'},
   pustinja:{sky:['#ffa957','#ffe8b4'],top:'#f2c66d',topD:'#cf9a3c',dirt:'#e0a854',dirtD:'#b9813a',far:'#f3c47e',near:'#e6aa5c',stone:'#d9a35e',stoneHi:'#f5cb8c',stoneLo:'#a8733a',house:'#f6deae',roof:'#2f9c9c'},
   zima:{sky:['#86b2e6','#e8f3ff'],top:'#ffffff',topD:'#c4d8f0',dirt:'#7f9bbd',dirtD:'#62809f',far:'#c7d9f2',near:'#eef5ff',stone:'#a6c6ea',stoneHi:'#e8f4ff',stoneLo:'#7395bf',house:'#e6cfa8',roof:'#4a6fa5'},
-  noc:{sky:['#0b1230','#2a3a6e'],top:'#3f9a5c',topD:'#27643d',dirt:'#4a3a30',dirtD:'#33271f',far:'#1b2a52',near:'#121d3c',stone:'#5d6789',stoneHi:'#8a94b8',stoneLo:'#3c4463',house:'#c9a26b',roof:'#8a4fd0'}
+  noc:{sky:['#0b1230','#2a3a6e'],top:'#3f9a5c',topD:'#27643d',dirt:'#4a3a30',dirtD:'#33271f',far:'#1b2a52',near:'#121d3c',stone:'#5d6789',stoneHi:'#8a94b8',stoneLo:'#3c4463',house:'#c9a26b',roof:'#8a4fd0'},
+  // palete za nivoe 11–15 (crtaju se kao osnovna tema navedena u nivou)
+  jesen:{sky:['#f0a35e','#fde3b8'],top:'#d98a2b',topD:'#a85e1c',dirt:'#8a6a4f',dirtD:'#a3826a',far:'#c98f78',near:'#e0a35a',stone:'#a8978a',stoneHi:'#cdbfb3',stoneLo:'#73655b',house:'#f3d9a4',roof:'#b5452f',tree:'#c8562a',castle:'#b07f8f',fence:'#8a5a2a'},
+  mocvara:{sky:['#1d2b22','#4f6b4a'],top:'#5f8f3c',topD:'#3e6527',dirt:'#4a3d2c',dirtD:'#35291e',far:'#2b4330',near:'#1d3022',stone:'#6c7a5e',stoneHi:'#95a383',stoneLo:'#46523c',house:'#b9a26b',roof:'#7fbf4f'},
+  ledpec:{sky:['#0e1b33','#244a73'],top:'#bfe4ff',topD:'#7fb3e0',dirt:'#2f4f7a',dirtD:'#223b5e',far:'#16304f',near:'#1f3f66',stone:'#7fa8d6',stoneHi:'#d4ecff',stoneLo:'#4d73a3',house:'#a9cff2',roof:'#7fe3ff'},
+  vulkan:{sky:['#1a0806','#9a2e10'],top:'#5a4a44',topD:'#3a2e2a',dirt:'#3a2a24',dirtD:'#281c18',far:'#4a1a12',near:'#2a0e0a',stone:'#6e5a52',stoneHi:'#9a847a',stoneLo:'#463832',house:'#5a4a44',roof:'#ff7a2e'},
+  zmaj:{sky:['#1b0f33','#6a2a6e'],top:'#6f6a86',topD:'#4a465e',dirt:'#3f3a52',dirtD:'#2d2a3d',far:'#3a1f4f',near:'#1f1233',stone:'#7d7896',stoneHi:'#a6a2bf',stoneLo:'#4f4b66',house:'#5f5a78',roof:'#c07bff'}
 };
 
 const HEROES=[
@@ -429,10 +435,78 @@ const LEVELS=[
   a.ground(117,145,12,STONE);a.stairs(120,4,1);a.saw(126,6,0,4,2.2);a.stairs(130,4,-1);a.en('buba',136);a.en('jez',141);a.row(136,8,'KKK');
   a.lava(146,160);a.mover(146,10,2,0,-4,2.4);a.mover(150,6,2,0,4,2.4);a.mover(154,10,2,0,-4,2.4);a.row(158,9,'S');
   a.ground(161,194,12,STONE);a.en('kornj',165);a.en('buba',170);a.saw(174,7,0,4,2);a.stairs(178,6,1);
+}},
+// ---------- Drugo poglavlje: put do Zmajevog zamka ----------
+{name:'Jesenja šuma',en:'Autumn Forest',wp:[12,7],theme:'dan',pal:'jesen',w:185,cp:92,goal:178,make(a){
+  a.ground(0,16);a.deco('sign',3);a.deco('tree',7);a.row(10,8,'BKB');a.en('buba',14);
+  a.ground(20,38);a.row(17,9,'ooo');a.en('kornj',26);a.stairs(30,3,1);a.stairs(33,3,-1);a.row(31,6,'ooo');a.deco('bush',37);
+  a.mover(39,10,3,4,0,2.6);
+  a.ground(47,70);a.en('buba',51);a.en('ptica',56,6);a.en('buba',61);a.row(54,8,'KBKB');a.row(65,11,'^^');a.deco('tree',68);
+  a.row(72,9,'SS');a.row(72,8,'oo');
+  a.ground(75,100);a.en('jez',80);a.row(84,11,'J');a.row(83,3,'oooo');a.en('kornj',91);a.row(95,11,'^^^');
+  a.ground(104,130);a.row(101,9,'ooo');a.fill(108,116,8,8,BRICK);a.row(109,11,'ooooooo');a.en('buba',111);a.en('buba',115);a.en('ptica',122,5);a.deco('tree',127);
+  a.mover(131,10,2,3,0,2.4);
+  a.ground(137,160);a.en('kornj',142);a.en('jez',150);a.row(146,8,'KKK');a.row(154,11,'^^');
+  a.row(162,9,'S');
+  a.ground(165,184);a.en('buba',169);a.stairs(172,5,1);
+}},
+{name:'Maglovita močvara',en:'Misty Swamp',wp:[30,7],theme:'noc',pal:'mocvara',w:185,cp:90,goal:178,make(a){
+  a.ground(0,15);a.en('buba',11);a.row(7,8,'KBK');
+  a.mover(16,11,2,0,0,1);a.row(16,10,'oo');
+  a.ground(20,40);a.en('kornj',26);a.en('mis',32,5);a.row(29,8,'oooo');a.row(36,11,'^^');
+  a.mover(41,10,2,3,0,2.4);
+  a.ground(47,66);a.en('jez',52);a.en('buba',58);a.row(55,8,'BKKB');a.row(56,4,'oo');a.en('ptica',62,6);
+  a.row(68,9,'S');a.row(71,8,'S');a.row(68,8,'o');a.row(71,7,'o');
+  a.ground(74,98);a.en('kornj',79);a.en('buba',85);a.en('buba',89);a.row(83,8,'KBK');a.row(94,11,'^^');
+  a.mover(99,10,3,0,-4,2.5);a.mover(104,6,3,0,4,2.5);
+  a.ground(108,130);a.en('mis',114,5);a.en('jez',118);a.row(122,11,'J');a.row(121,3,'ooooo');a.en('buba',126);
+  a.row(132,9,'SS');a.row(132,8,'oo');
+  a.ground(135,160);a.en('kornj',140);a.en('ptica',146,6);a.en('buba',150);a.row(144,8,'KBKBK');a.row(155,11,'^^');
+  a.mover(161,10,2,2,0,2.2);
+  a.ground(166,184);a.en('jez',170);a.stairs(173,5,1);
+}},
+{name:'Ledena pećina',en:'Ice Cave',wp:[36,7],theme:'pecina',pal:'ledpec',ice:true,w:210,cp:100,goal:203,make(a){
+  a.fill(0,209,0,0,STONE);
+  a.ground(0,18);a.row(8,8,'KBK');a.en('buba',14);
+  a.ground(23,42);a.row(20,9,'ooo');a.en('jez',30);a.row(34,8,'SSS');a.row(34,7,'ooo');a.en('mis',38,5);
+  a.mover(43,10,3,4,0,2.8);
+  a.ground(51,72);a.en('buba',55);a.en('buba',60);a.row(57,8,'BKB');a.row(57,4,'ooo');a.row(65,11,'^^');a.row(64,8,'ooo');a.en('kornj',69);
+  a.row(74,9,'S');a.row(77,8,'S');a.row(74,8,'o');a.row(77,7,'o');
+  a.ground(80,104);a.fill(84,94,8,8,STONE);a.row(85,11,'ooooooooo');a.en('jez',88);a.en('mis',97,5);a.row(100,11,'^^');
+  a.mover(105,10,3,0,-4,2.4);a.mover(110,6,3,0,4,2.4);
+  a.ground(115,140);a.row(116,8,'oooo');a.en('buba',119);a.en('kornj',125);a.row(129,11,'J');a.row(128,3,'ooo');a.en('jez',135);
+  a.row(142,9,'SS');a.row(146,8,'SS');a.row(142,8,'oo');
+  a.ground(150,175);a.row(151,8,'ooo');a.en('mis',156,5);a.en('buba',160);a.en('buba',164);a.row(158,8,'KKK');a.row(168,11,'^^');
+  a.row(177,9,'S');
+  a.ground(180,209);a.row(181,8,'oooooo');a.en('jez',185);a.saw(190,8,0,3,2.2);a.stairs(195,5,1);
+}},
+{name:'Vulkan',en:'Volcano',wp:[33,7],theme:'tvrdjava',pal:'vulkan',w:190,cp:95,goal:183,make(a){
+  a.ground(0,14,12,STONE);a.lava(15,19);a.row(16,9,'SS');a.row(16,8,'oo');
+  a.ground(20,40,12,STONE);a.saw(26,8,0,3,2.2);a.en('buba',30);a.row(33,8,'KBK');a.en('kornj',37);
+  a.lava(41,52);a.mover(41,10,3,5,0,3);a.row(47,6,'ooo');
+  a.ground(53,75,12,STONE);a.en('jez',57);a.saw(62,9,6,0,3);a.row(62,11,'oooooo');a.en('buba',71);
+  a.lava(76,90);a.row(78,10,'S');a.row(81,8,'S');a.row(84,10,'S');a.row(87,8,'S');a.en('ptica',82,4);
+  a.ground(91,118,12,STONE);a.en('kornj',96);a.stairs(101,4,1);a.saw(107,6,0,4,2.2);a.stairs(111,4,-1);a.en('buba',116);
+  a.lava(119,132);a.mover(119,11,3,0,-4,2.4);a.mover(124,7,3,0,4,2.4);a.mover(129,10,2,1,0,2);
+  a.ground(133,160,12,STONE);a.en('jez',137);a.en('buba',143);a.saw(149,8,0,3,2);a.en('kornj',154);a.row(140,8,'KKK');
+  a.lava(161,166);a.row(163,9,'S');
+  a.ground(167,189,12,STONE);a.en('buba',171);a.stairs(175,5,1);
+}},
+{name:'Zmajev zamak',en:'Dragon Castle',boss:3,wp:[50,7],theme:'tvrdjava',pal:'zmaj',w:200,cp:98,goal:193,make(a){
+  a.ground(0,14,12,STONE);a.lava(15,18);a.row(15,9,'oooo');
+  a.ground(19,38,12,STONE);a.saw(24,8,0,3,2);a.saw(29,8,0,3,2,0.5);a.en('kornj',34);
+  a.lava(39,50);a.mover(39,10,3,5,0,2.6);a.row(46,9,'S');
+  a.ground(51,74,12,STONE);a.en('jez',55);a.en('buba',60);a.en('kornj',67);a.row(58,8,'KBK');a.row(71,11,'^^');a.en('ptica',63,6);
+  a.lava(75,79);a.row(76,9,'ooo');
+  a.ground(80,102,12,STONE);a.fill(83,96,9,9,STONE);a.saw(84,10,11,0,3.2);a.row(84,11,'oooooooooooo');a.en('buba',99);
+  a.lava(103,116);a.row(105,10,'S');a.row(108,8,'S');a.row(111,10,'S');a.row(114,8,'S');a.en('ptica',109,4);
+  a.ground(117,145,12,STONE);a.stairs(120,4,1);a.saw(126,6,0,4,2.2);a.stairs(130,4,-1);a.en('kornj',136);a.en('jez',141);a.row(136,8,'KKK');
+  a.lava(146,160);a.mover(146,10,2,0,-4,2.4);a.mover(150,6,2,0,4,2.4);a.mover(154,10,2,0,-4,2.4);a.row(158,9,'S');
+  a.ground(161,199,12,STONE);a.en('buba',165);a.en('kornj',170);a.saw(174,7,0,4,2);
 }}
 ];
 
-const EXT={'Zelena livada':144,'Kristalna pećina':141,'Iznad oblaka':146,'Peščane dine':147,'Ledena planina':135,'Vatrena tvrđava':158,'Noćna šuma':155,'Duboka pećina':157,'Oluja u oblacima':154,'Kraljeva tvrđava':161};
+const EXT={'Zelena livada':144,'Kristalna pećina':141,'Iznad oblaka':146,'Peščane dine':147,'Ledena planina':135,'Vatrena tvrđava':158,'Noćna šuma':155,'Duboka pećina':157,'Oluja u oblacima':154,'Kraljeva tvrđava':161,'Jesenja šuma':137,'Maglovita močvara':135,'Vulkan':133,'Zmajev zamak':117};
 function extraSection(a,x,theme,lv){
   const fort=theme==='tvrdjava',cave=theme==='pecina',sky=theme==='nebo';
   const mat=fort?STONE:TOP,step=sky?'C':'S',hot=fort||cave;
@@ -458,7 +532,7 @@ function mkEnemy(type,tx,ty){
   return e;
 }
 function build(def){
-  const L={name:def.name,theme:def.theme,w:def.w,g:Array.from({length:ROWS},()=>new Array(def.w).fill(AIR)),
+  const L={name:def.name,theme:def.theme,pal:def.pal,ice:!!def.ice,w:def.w,g:Array.from({length:ROWS},()=>new Array(def.w).fill(AIR)),
     en:def.en,enemies:[],coins:[],items:[],pows:[],fire:[],boss:null,shots:[],deco:[],movers:[],saws:[],bumps:[],springs:{},cp:def.cp,goal:def.goal,t:0};
   const set=(x,y,t)=>{if(x>=0&&x<L.w&&y>=0&&y<ROWS)L.g[y][x]=t;};
   const MAP={B:BRICK,K:CRATE,S:STONE,C:CLOUD,'^':SPIKE,J:SPR};
@@ -495,7 +569,7 @@ function build(def){
     const X1=x1*T,X2=(x2+1)*T,inA=x=>x>=X1-T&&x<X2;
     L.enemies=L.enemies.filter(e=>!inA(e.bx!=null?e.bx:e.x));L.coins=L.coins.filter(c=>!inA(c.x));L.items=L.items.filter(c=>!inA(c.x));
     L.saws=L.saws.filter(s=>!inA(s.bx));L.movers=L.movers.filter(m=>!(m.bx+m.w>X1-T&&m.bx<X2));
-    L.boss={x:X2-T*5,y:12*T-64,w:76,h:64,vx:0,vy:0,hp:3,max:3,face:-1,t:0,hitT:0,fireT:0,dead:false,deadT:0,active:false,lv:def.boss,x1:X1,x2:X2-T,wall:X2-2};
+    L.boss={x:X2-T*5,y:12*T-64,w:76,h:64,vx:0,vy:0,hp:def.boss===3?4:3,max:def.boss===3?4:3,face:-1,t:0,hitT:0,fireT:0,dead:false,deadT:0,active:false,lv:def.boss,x1:X1,x2:X2-T,wall:X2-2};
   }
   // novi pokloni: magnet, nevidljivost i dupli skok — drugačija kombinacija u svakom nivou
   {const li=Math.max(0,LEVELS.indexOf(def)),cs=L.coins.slice().sort((a,b)=>a.x-b.x);
@@ -543,7 +617,7 @@ function placeSecret(L){
 }
 function breakWall(cx,cy){
   let y0=cy,y1=cy;while(tileAt(cx,y0-1)===CRACK)y0--;while(tileAt(cx,y1+1)===CRACK)y1++;
-  const th=THEMES[lvl.theme];lvl.secretOpen=true;
+  const th=THEMES[lvl.pal||lvl.theme];lvl.secretOpen=true;
   for(let y=y0;y<=y1;y++){lvl.g[y][cx]=AIR;
     for(let i=0;i<12;i++)particles.push({type:'dot',x:cx*T+Math.random()*T,y:y*T+Math.random()*T,vx:(Math.random()-.5)*6,vy:-Math.random()*4.5,life:36,max:36,col:i%3===0?th.stoneLo:i%3===1?th.stone:th.stoneHi,r:2.5+Math.random()*3.5});}
   for(let i=0;i<18;i++){const an=i/18*Math.PI*2;particles.push({type:'dot',x:cx*T+T,y:(y0+y1+1)/2*T,vx:Math.cos(an)*3,vy:Math.sin(an)*3,life:30,max:30,col:i%2?'#ffd75e':'#fff3b8',r:2.5});}
@@ -655,9 +729,9 @@ function killEnemy(e,stomp){
   if(e.type==='kornj'){
     if(e.hitCd>0)return;e.hitCd=28;
     if(!easy&&!(e.hide>0)){e.hide=190;sfx('stomp');puff(e.x+e.w/2,e.y+e.h/2,6,'#e8d9a8');popText(e.x+e.w/2,e.y-4,tr('Još jednom!','Once more!'),'#e8d9a8');return;}
-    e.dead=true;e.deadT=0;addScore(150);popText(e.x+e.w/2,e.y,'+150');puff(e.x+e.w/2,e.y+e.h/2,10,'#ffffff');sfx('stomp');return;
+    e.dead=true;e.deadT=0;if(players)P().kills=(P().kills||0)+1;addScore(150);popText(e.x+e.w/2,e.y,'+150');puff(e.x+e.w/2,e.y+e.h/2,10,'#ffffff');sfx('stomp');return;
   }
-  e.dead=true;e.deadT=0;e.squish=stomp&&e.type==='buba';
+  e.dead=true;e.deadT=0;e.squish=stomp&&e.type==='buba';if(players)P().kills=(P().kills||0)+1;
   addScore(100);popText(e.x+e.w/2,e.y,'+100');
   if(!e.squish)puff(e.x+e.w/2,e.y+e.h/2,10,'#ffffff');
   sfx('stomp');
@@ -675,7 +749,7 @@ function spawnHero(){
 function updateHero(){
   const h=hero;
   if(h.ride){h.x+=h.ride.dx;h.y+=h.ride.dy;}
-  const dir=(K.r?1:0)-(K.l?1:0);const ice=lvl.theme==='zima'&&h.ground;
+  const dir=(K.r?1:0)-(K.l?1:0);const ice=(lvl.theme==='zima'||lvl.ice)&&h.ground;
   if(dir){h.vx+=dir*(ice?0.22:h.ground?0.5:0.35);h.face=dir;}
   else{h.vx*=ice?0.965:h.ground?0.74:0.93;if(Math.abs(h.vx)<0.05)h.vx=0;}
   const mv=P().horse?5.4:MAXV;h.vx=Math.max(-mv,Math.min(mv,h.vx));
@@ -825,15 +899,15 @@ function updateBoss(){
   if(!b.active){if(h.x+h.w>b.x1-T*3)b.active=true;else return;}
   if(b.hitT>0)b.hitT--;
   if(b.fireT>0)b.fireT--;
-  const sp=(easy?0.45:knight?1.4:hard?1.15:0.85)*(b.lv===2?1.35:1),dx=(h.x+h.w/2)-(b.x+b.w/2);
+  const sp=(easy?0.45:knight?1.4:hard?1.15:0.85)*(b.lv===3?1.5:b.lv===2?1.35:1),dx=(h.x+h.w/2)-(b.x+b.w/2);
   if(b.hitT>32)b.vx=-Math.sign(dx||1)*3.2;
   else if(b.fireT>0)b.vx*=0.85;
   else{b.face=dx>0?1:-1;b.vx=Math.abs(dx)>40?b.face*sp:0;}
   b.x=Math.max(b.x1,Math.min(b.x2-b.w,b.x+b.vx));
   b.vy=Math.min(b.vy+GRAV*0.8,12);b.y+=b.vy;const gy=12*T-b.h;
   if(b.y>=gy){b.y=gy;b.vy=0;if(!easy&&b.t%200===120)b.vy=-8.5;}
-  const every=easy?210:(b.lv===2?105:140)*(knight?0.55:hard?0.7:1)|0;
-  if(b.t%every===0){b.fireT=36;const n=easy?1:(b.lv===2?3:2)+(knight?2:hard?1:0);
+  const every=easy?210:(b.lv===3?95:b.lv===2?105:140)*(knight?0.55:hard?0.7:1)|0;
+  if(b.t%every===0){b.fireT=36;const n=easy?1:(b.lv===3?3:b.lv===2?3:2)+(knight?2:hard?1:0);
     for(let k=0;k<n;k++)lvl.fire.push({x:b.x+b.w/2+b.face*44,y:b.y+12,vx:b.face*(easy?2.8:3.8)*(1-k*0.22),vy:-1.8-k*1.6,life:170});sfx('fire');}
   if(ov(h,b,6)&&!(P().inv2>0)){
     if(h.vy>0&&h.y+h.h-b.y<18+h.vy){hitBoss();h.vy=K.j?-12:-9;h.jumping=K.j;}
@@ -969,11 +1043,15 @@ function finishLevel(){
   // zvezdice: 1 za pređen nivo, 2 za bar 40% kamenja, 3 za bar 70% kamenja bez izgubljenog života
   const ratio=lvl.totalGems?pl.gems.size/lvl.totalGems:1;
   const st=1+(ratio>=0.4?1:0)+(ratio>=0.7&&!pl.lost?1:0);
+  const dGems=pl.gems.size,dLost=pl.lost;
   pl.stars+=st;pl.lastStars=st;addScore(st*100);pl.gems=new Set();pl.lost=false;
   // nagrada u kasicu: što dalji nivo, to više dragulja; 3 zvezdice donose dodatak
   pl.lastBonus=5*(pl.level+1)+(st===3?20:0);addBank(pl.lastBonus);
+  saveProgress(pl.level,st);
+  if(daily)return finishDaily(pl,st,dGems,dLost);
   pl.level++;pl.cp=null;
   if(LEVELS[pl.level-1].boss===1&&pl.level<LEVELS.length){addScore(500);return startEnding(()=>prepareTurn(cur,'level',prev),'princess');}
+  if(LEVELS[pl.level-1].boss===2&&pl.level<LEVELS.length){addScore(2000);return startEnding(()=>prepareTurn(cur,'chapter',prev),'final');}
   if(pl.level>=LEVELS.length){
     pl.done=true;addScore(2000);
     return startEnding(()=>{const n=pick();if(n<0)return gameOver();prepareTurn(n,'done',prev);});
@@ -1004,7 +1082,10 @@ function updateEnding(){
   fw=fw.filter(p=>p.life>0);
   if(K.jp){K.jp=false;if(endT>40&&endT<640)endT=640;}
   if(endT>=720&&!endCard){endCard=true;
-    showCard({kick:tr('Kraljeva tvrđava',"King's Castle"),title:tr(gw(c,'Pravi vitez!','Prava vitežica!'),'A true knight!'),color:c.jacket,heroes:[c],stars:P().lastStars,
+    const legend=P().level>=LEVELS.length;
+    if(legend)showCard({kick:tr('Zmajev zamak','Dragon Castle'),title:tr(gw(c,'Legendarni vitez!','Legendarna vitežica!'),'A legendary knight!'),color:c.jacket,heroes:[c],stars:P().lastStars,
+      info:tr(gw(c,'Pobedio','Pobedila')+' si Zmajevicu i '+gw(c,'vratio','vratila')+' kraljevu krunu. Kralj i kraljica te proglašavaju legendarnim '+gw(c,'vitezom','vitežicom')+'! +2000 poena','You beat the Dragon Queen and brought back the King\'s crown. The King and Queen name you a legendary knight! +2000 points'),btn:tr('Dalje','Next'),go:()=>{hideCard();endAfter();}});
+    else showCard({kick:tr('Kraljeva tvrđava',"King's Castle"),title:tr(gw(c,'Pravi vitez!','Prava vitežica!'),'A true knight!'),color:c.jacket,heroes:[c],stars:P().lastStars,
       info:tr('Princ je proglasio '+(c.acc||c.name)+' '+gw(c,'vitezom','vitežicom')+', a kralj i kraljica su vas dočekali u tvrđavi. +2000 poena','The prince knighted '+c.name+', and the King and Queen welcomed you in the castle. +2000 points'),btn:tr('Dalje','Next'),go:()=>{hideCard();endAfter();}});}
 }
 function prepareTurn(i,reason,prev){
@@ -1015,8 +1096,8 @@ function prepareTurn(i,reason,prev){
   cur=i;const pl=P();
   lvl=build(LEVELS[pl.level]);particles=[];spawnHero();state='card';pl.mag=0;pl.inv2=0;
   if(easy){for(const e of lvl.enemies){e.vx*=0.6;e.spd=0.6;}for(const s of lvl.saws)s.per*=1.5;}
-  if(hard){for(const e of lvl.enemies){e.vx*=1.35;e.spd=1.35;}for(const s of lvl.saws)s.per*=0.75;if(lvl.boss){lvl.boss.hp=lvl.boss.max=5;}}
-  if(knight){for(const e of lvl.enemies){e.vx*=1.2;e.spd=1.62;}for(const s of lvl.saws)s.per*=0.8;if(lvl.boss){lvl.boss.hp=lvl.boss.max=7;}lvl.cp=null;pl.cp=null;}
+  if(hard){for(const e of lvl.enemies){e.vx*=1.35;e.spd=1.35;}for(const s of lvl.saws)s.per*=0.75;if(lvl.boss){lvl.boss.hp=lvl.boss.max=lvl.boss.lv===3?6:5;}}
+  if(knight){for(const e of lvl.enemies){e.vx*=1.2;e.spd=1.62;}for(const s of lvl.saws)s.per*=0.8;if(lvl.boss){lvl.boss.hp=lvl.boss.max=lvl.boss.lv===3?8:7;}lvl.cp=null;pl.cp=null;}
   const pn=prev!=null?players[prev].c.name:'',nm=pl.c.name;
   const solo=players.length===1;
   let kick='',title=tr('Na redu: ','Your turn: ')+nm;
@@ -1029,16 +1110,18 @@ function prepareTurn(i,reason,prev){
   if(reason==='continue'){kick=tr('Nastavljaš igru','Continuing your game');title=tr(gw(pl.c,'Dobro došao','Dobro došla')+' nazad, '+pl.c.voc+'!','Welcome back, '+nm+'!');}
   if(reason==='level'){kick=tr('Nivo pređen!','Level complete!')+(pl.lastBonus?' · +'+pl.lastBonus+' ◆':'');title=tr('Bravo, '+pl.c.voc+'!','Well done, '+nm+'!');}
   if(reason==='done')kick=tr(pn+' je '+gw(pc,'prešao','prešla')+' sve nivoe!',pn+' finished all levels!');
+  if(reason==='chapter'){kick=tr('Novo poglavlje!','A new chapter!');title=tr('Zmajevica je odnela kraljevu krunu!','The Dragon Queen took the King\'s crown!');}
   const LV=LEVELS[pl.level];
+  if(daily){kick=tr('Dnevni izazov','Daily challenge');title=dailyText(daily);}
   showCard({kick,title,color:pl.c.jacket,heroes:[pl.c],stars:reason==='level'?pl.lastStars:0,
-    info:tr(`Nivo ${pl.level+1} od ${LEVELS.length}: ${LV.name}`,`Level ${pl.level+1} of ${LEVELS.length}: ${LV.en}`)+(LV.theme==='zima'?tr(' (pazi, led je klizav!)',' (careful, the ice is slippery!)'):'')+(LV.boss?tr(' Na kraju te čeka veliki zmaj!',' A big dragon waits at the end!'):''),
-    hint:'♥ '+pl.lives+(pl.lives===1?tr(' život',' life'):tr(' života',' lives'))+(easy?tr(' · lako · štit',' · easy · shield'):knight?tr(' · viteški · bez kontrolne tačke',' · knightly · no checkpoint'):hard?tr(' · teško',' · hard'):'')+(pl.cp?tr(' · krećeš od kontrolne tačke',' · starting from the checkpoint'):'')+(!solo&&reason==='start'?tr(' · redosled: ',' · order: ')+players.map(p=>p.c.name).join(' → '):''),
+    info:tr(`Nivo ${pl.level+1} od ${LEVELS.length}: ${LV.name}`,`Level ${pl.level+1} of ${LEVELS.length}: ${LV.en}`)+(LV.theme==='zima'||LV.ice?tr(' (pazi, led je klizav!)',' (careful, the ice is slippery!)'):'')+(LV.boss?tr(' Na kraju te čeka veliki zmaj!',' A big dragon waits at the end!'):''),
+    hint:(reason==='chapter'?tr('Prođi još 5 nivoa do Zmajevog zamka i vrati krunu. ','Cross 5 more levels to the Dragon Castle and bring back the crown. '):'')+'♥ '+pl.lives+(pl.lives===1?tr(' život',' life'):tr(' života',' lives'))+(easy?tr(' · lako · štit',' · easy · shield'):knight?tr(' · viteški · bez kontrolne tačke',' · knightly · no checkpoint'):hard?tr(' · teško',' · hard'):'')+(pl.cp?tr(' · krećeš od kontrolne tačke',' · starting from the checkpoint'):'')+(!solo&&reason==='start'?tr(' · redosled: ',' · order: ')+players.map(p=>p.c.name).join(' → '):''),
     btn:tr('Kreni!','Go!'),go:()=>{hideCard();state='play';}});
   saveGame();
 }
 /* ---------- Sačuvana igra: nastavlja se posle zatvaranja aplikacije ---------- */
 const SAVE_KEY='ptv-igra';
-function saveGame(){if(!players||NET)return;store.set(SAVE_KEY,{v:1,order:setup.order,diff:knight?'knight':hard?'hard':easy?'easy':'normal',cur,st:netState()});}
+function saveGame(){if(!players||NET||daily)return;store.set(SAVE_KEY,{v:1,order:setup.order,diff:knight?'knight':hard?'hard':easy?'easy':'normal',cur,st:netState()});}
 function clearSave(){try{localStorage.removeItem(SAVE_KEY);}catch(e){}}
 function loadSave(){const s=store.get(SAVE_KEY,null);
   if(!s||s.v!==1||!Array.isArray(s.order)||!s.st||!Array.isArray(s.st.p)||s.st.p.length!==s.order.length)return null;
@@ -1047,6 +1130,7 @@ function loadSave(){const s=store.get(SAVE_KEY,null);
   return s;}
 function continueGame(sv){startGame({order:sv.order,diff:sv.diff},sv);}
 function gameOver(){
+  if(daily)return failDaily(tr('Ostali ste bez života.','No lives left.'));
   if(NET&&NET.on&&!NET.applying)netSend({t:'over',st:netState()});
   state='over';if(!NET)clearSave();
   const ps=players;const best=Math.max(...ps.map(p=>p.score));
@@ -1056,11 +1140,11 @@ function gameOver(){
   if(ps.length===1){const p=ps[0];title=p.done?tr('Pobeda, '+p.c.voc+'!','Victory, '+p.c.name+'!'):tr('Kraj igre','Game over');color=p.c.jacket;heroes=[p.c];}
   else if(winners.length>1){title=tr('Nerešeno!',"It's a tie!");color='#ffc62b';heroes=winners.map(p=>p.c);}
   else{title=tr(gw(winners[0].c,'Pobednik: ','Pobednica: '),'Winner: ')+winners[0].c.name+'!';color=winners[0].c.jacket;heroes=[winners[0].c];}
-  const ids=addScores(ps.map(p=>({h:p.idx,s:p.score,l:p.done?11:p.level+1})));
+  const ids=addScores(ps.map(p=>({h:p.idx,s:p.score,l:p.done?99:p.level+1})));
   ps.forEach(p=>{const e=getScores().find(x=>ids.includes(x.id)&&x.h===p.idx&&x.s===p.score);
     const r=rows.find(r=>r.c===p.c);if(e&&r){const rk=scoreRank(e.id);r.line=rk===1?tr('Novi rekord!','New record!'):tr(rk+'. mesto na tabeli','#'+rk+' on the scoreboard');}});
   rows.forEach(r=>{if(r.stars)r.line+=' · ★ '+r.stars;});
-  showCard({kick:ps.length===1&&ps[0].done?tr('Svih 10 nivoa pređeno','All 10 levels complete'):tr('Kraj igre','Game over'),title,color,heroes,rows,
+  showCard({kick:ps.length===1&&ps[0].done?tr('Svih '+LEVELS.length+' nivoa pređeno','All '+LEVELS.length+' levels complete'):tr('Kraj igre','Game over'),title,color,heroes,rows,
     table:getScores(),tableNew:ids,tableTitle:tr('Najbolji rezultati','Best scores'),
     btn:NET?tr('Glavni meni','Main menu'):tr('Igraj ponovo','Play again'),go:NET?()=>showTitle():()=>startGame(setup),alt:NET?null:{label:tr('Glavni meni','Main menu'),fn:()=>showTitle()}});
   if(ids.some(id=>scoreRank(id)===1))sfx('life');
@@ -1093,8 +1177,8 @@ function showScores(back){
     table:a,btn:tr('Nazad','Back'),go:back||(()=>showTitle())});
 }
 function startGame(s,sv){
-  setup=s;const d=s.diff||(s.easy?'easy':'normal');easy=d==='easy';knight=d==='knight';hard=d==='hard'||knight;
-  players=s.order.map(i=>({c:HEROES[i],idx:i,lives:easy?5:knight?1:hard?2:3,shield:easy,score:0,coins:0,level:START_LEVEL,cp:null,done:false,weapon:TEST_HORSE?2:0,armor:TEST_HORSE,horse:TEST_HORSE,
+  setup=s;daily=s.daily||null;const d=s.diff||(s.easy?'easy':'normal');easy=d==='easy';knight=d==='knight';hard=d==='hard'||knight;
+  players=s.order.map(i=>({c:HEROES[i],idx:i,lives:easy?5:knight?1:hard?2:3,shield:easy,score:0,coins:0,level:s.start||START_LEVEL,kills:0,cp:null,done:false,weapon:TEST_HORSE?2:0,armor:TEST_HORSE,horse:TEST_HORSE,
     stars:0,lastStars:0,gems:new Set(),lost:false,mag:0,inv2:0,dbl:false}));
   if(s.devs)players.forEach((p,i)=>p.dev=s.devs[i]);
   hudKey='';cur=0;rewardUsed=false;
@@ -1103,7 +1187,7 @@ function startGame(s,sv){
 }
 function showTitle(){
   if(NET)netStop();
-  state='title';players=null;hudKey='';lvl=build(LEVELS[0]);cam=0;
+  state='title';players=null;hudKey='';lvl=build(LEVELS[0]);cam=0;nextStart=0;daily=null;dailyPending=null;
   const sv=loadSave();
   showCard({kick:tr('Jedan ili više igrača · ','One or more players · ')+LEVELS.length+tr(' nivoa',' levels'),title:tr('Put do Kraljeve tvrđave',"Road to the King's Castle"),color:'#ffc62b',heroes:HEROES,
     info:tr('Mali vitezovi kreću u avanturu. Skupljaj drago kamenje, skači na gobline, otvaraj sanduke i stigni do Kraljeve tvrđave.',"Little knights set off on an adventure. Collect gems, jump on goblins, open chests and reach the King's Castle."),
@@ -1111,8 +1195,76 @@ function showTitle(){
     ...(sv?{btn:tr('Nastavi igru · nivo ','Continue · level ')+(sv.st.p[Math.min(sv.cur|0,sv.st.p.length-1)].level+1),go:()=>continueGame(sv),alt:{label:tr('Nova igra','New game'),fn:()=>choosePlayers([])}}
        :{btn:tr('Izaberi igrače','Choose players'),go:()=>choosePlayers([])}),
     record:bestLine(),
-    links:[...(netOK()?[{label:tr('Igra preko Blututa','Bluetooth game'),fn:()=>netMenu()}]:[]),{label:'◆ '+bank+' · '+tr('Kostimi','Costumes'),fn:()=>showCostumes()},{label:tr('Najbolji rezultati','Best scores'),fn:()=>showScores()}]});
+    links:[{label:'★ '+tr('Izaberi nivo','Choose a level'),fn:()=>chooseLevel()},{label:'🏆 '+tr('Dnevni izazov','Daily challenge')+(dailyDone()?' ✓':''),fn:()=>showDaily()},
+      ...(netOK()?[{label:tr('Igra preko Blututa','Bluetooth game'),fn:()=>netMenu()}]:[]),{label:'◆ '+bank+' · '+tr('Kostimi','Costumes'),fn:()=>showCostumes()},{label:tr('Najbolji rezultati','Best scores'),fn:()=>showScores()}]});
   titleCard=true;
+}
+/* ---------- Napredak: otključani nivoi i najbolje zvezdice po nivou ---------- */
+let nextStart=0;
+const prog=(()=>{const p=store.get('ptv-napredak',null);
+  if(p&&typeof p.open==='number'&&Array.isArray(p.st))return p;
+  // prvi put posle ažuriranja: otključaj nivoe do kojih se već stizalo (po tabeli rezultata)
+  let mx=1;for(const e of getScores())mx=Math.max(mx,e.l>=99?LEVELS.length:e.l||1);
+  return {open:Math.min(mx-1,LEVELS.length-1),st:[]};})();
+function saveProgress(li,st){
+  prog.st[li]=Math.max(prog.st[li]||0,st);
+  if(!daily)prog.open=Math.max(prog.open,Math.min(li+1,LEVELS.length-1));
+  store.set('ptv-napredak',prog);
+}
+function starStr(n){return '★'.repeat(n)+'☆'.repeat(3-n);}
+function chooseLevel(focus){
+  showCard({kick:tr('Izbor nivoa','Level select'),title:tr('Odakle krećeš?','Where do you start?'),color:'#ffc62b',
+    info:tr('Pređeni nivoi se otključavaju. Vrati se i skupi sve 3 zvezdice!','Finished levels unlock. Come back and earn all 3 stars!'),
+    options:LEVELS.map((L,i)=>{const open=i<=prog.open,st=prog.st[i]||0;
+      return {label:(i+1)+'. '+tr(L.name,L.en),sub:open?(st?starStr(st):tr('još nije pređen','not finished yet')):'🔒 '+tr('zaključano','locked'),
+        color:open?(i>=10?'#c07bff':'#ffc62b'):'#8a8fb0',sel:false,
+        fn:()=>{if(!open){sfx('bump');return;}sfx('coin');nextStart=i;choosePlayers([]);}};}),
+    focus:focus!=null?focus:Math.min(prog.open,LEVELS.length-1),btn:tr('Nazad','Back'),go:()=>showTitle()});
+}
+/* ---------- Dnevni izazov: svaki dan drugi nivo i zadatak, +40 ◆ jednom dnevno ---------- */
+const DAILY_GEMS=40;
+let daily=null,dailyPending=null;
+function dailyToday(){
+  const key=ymd(new Date());let h=2166136261;for(const ch of key){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0;}
+  const li=h%(prog.open+1),kind=['gems','kills','nolife'][(h>>>7)%3];
+  const L=build(LEVELS[li]);
+  const n=kind==='gems'?Math.ceil(L.totalGems*0.6):kind==='kills'?Math.max(3,Math.ceil(L.enemies.length*0.6)):0;
+  return {key,li,kind,n};
+}
+function dailyText(d){
+  return d.kind==='gems'?tr('Skupi bar '+d.n+' dragulja','Collect at least '+d.n+' gems'):
+         d.kind==='kills'?tr('Pobedi bar '+d.n+' neprijatelja','Defeat at least '+d.n+' enemies'):
+         tr('Pređi nivo bez gubitka života','Finish the level without losing a life');
+}
+function dailyDone(){const v=store.get('ptv-izazov',null);return !!(v&&v.d===ymd(new Date())&&v.ok);}
+function showDaily(){
+  const d=dailyToday(),done=dailyDone(),L=LEVELS[d.li];
+  showCard({kick:tr('Dnevni izazov','Daily challenge'),title:dailyText(d),color:'#ff9b2e',
+    info:tr('Nivo '+(d.li+1)+': '+L.name+'. ','Level '+(d.li+1)+': '+L.en+'. ')+(done?tr('Današnji izazov je ispunjen! Novi stiže sutra.','Today\'s challenge is done! A new one comes tomorrow.'):tr('Nagrada: +'+DAILY_GEMS+' ◆ u kasicu. Svaki dan nov nivo i nov zadatak.','Reward: +'+DAILY_GEMS+' ◆ for your piggy bank. A new level and task every day.')),
+    btn:done?tr('Igraj ponovo za vežbu','Play again for practice'):tr('Prihvatam!','Let\'s go!'),go:()=>{dailyPending=d;dailyPickHero();},
+    alt:{label:tr('Nazad','Back'),fn:()=>showTitle()}});
+}
+function dailyPickHero(){
+  showCard({kick:tr('Dnevni izazov','Daily challenge'),title:tr('Ko prihvata izazov?','Who takes the challenge?'),color:'#ff9b2e',
+    options:HEROES.map((c,i)=>({label:c.name,sub:tr('dodirni za izbor','tap to pick'),hero:c,color:c.jacket,fn:()=>chooseDifficulty([i])})),
+    focus:lastPick[0]||0,alt:{label:tr('Nazad','Back'),fn:()=>showDaily()}});
+}
+function finishDaily(pl,st,gems,lost){
+  const d=daily,got=d.kind==='gems'?gems:d.kind==='kills'?pl.kills:0;
+  const ok=d.kind==='nolife'?!lost:got>=d.n;
+  state='over';
+  const first=ok&&!dailyDone();
+  if(first){store.set('ptv-izazov',{d:ymd(new Date()),ok:true});addBank(DAILY_GEMS);sfx('life');}
+  if(!ok)return failDaily(d.kind==='nolife'?tr(gw(pl.c,'Izgubio','Izgubila')+' si život na putu.','You lost a life on the way.'):tr('Imaš '+got+' od '+d.n+'.','You have '+got+' of '+d.n+'.'));
+  showCard({kick:tr('Dnevni izazov','Daily challenge'),title:tr('Izazov ispunjen!','Challenge complete!'),color:'#ff9b2e',heroes:[pl.c],stars:st,
+    info:first?tr('+'+DAILY_GEMS+' ◆ u kasici (sada ◆ '+bank+'). Novi izazov stiže sutra.','+'+DAILY_GEMS+' ◆ in your piggy bank (now ◆ '+bank+'). A new challenge comes tomorrow.'):tr('Bravo! Nagradu za danas si već '+gw(pl.c,'dobio','dobila')+'.','Well done! You already got today\'s reward.'),
+    btn:tr('Glavni meni','Main menu'),go:()=>showTitle()});
+}
+function failDaily(why){
+  state='over';const d=daily,pl=P();
+  showCard({kick:tr('Dnevni izazov','Daily challenge'),title:tr('Skoro!','So close!'),color:'#ff9b2e',heroes:[pl.c],
+    info:why+' '+tr('Zadatak: ','Task: ')+dailyText(d).toLowerCase()+'.',
+    btn:tr('Probaj ponovo','Try again'),go:()=>startGame(setup),alt:{label:tr('Glavni meni','Main menu'),fn:()=>showTitle()}});
 }
 /* ---------- Igra preko Blututa: svako na svom telefonu, igra se na smenu ---------- */
 let NET=null;
@@ -1247,14 +1399,14 @@ function choosePlayers(sel,focusIdx){
 }
 let lastDiff=(()=>{const v=store.get('ptv-tezina','normal');return v===true?'easy':v===false?'normal':['easy','normal','hard','knight'].includes(v)?v:'normal';})();
 function chooseDifficulty(order){
-  const go=d=>{lastDiff=d;store.set('ptv-tezina',d);startGame({order,diff:d});};
-  showCard({kick:tr('Težina','Difficulty'),title:tr('Kako igramo?','How hard?'),color:'#ffc62b',
+  const go=d=>{lastDiff=d;store.set('ptv-tezina',d);startGame(dailyPending?{order,diff:d,start:dailyPending.li,daily:dailyPending}:{order,diff:d,start:nextStart});};
+  showCard({kick:dailyPending?tr('Dnevni izazov · težina','Daily challenge · difficulty'):nextStart?tr('Počinješ od nivoa ','Starting at level ')+(nextStart+1):tr('Težina','Difficulty'),title:tr('Kako igramo?','How hard?'),color:'#ffc62b',
     info:tr('Lako je za najmlađe, Teško za hrabre, a Viteški samo za prave vitezove.','Easy is for the youngest, Hard is for the brave, and Knightly only for true knights.'),
     options:[{label:tr('Lako','Easy'),sub:tr('5 života · štit za svaki život · šiljci i lava ne bole','5 lives · a shield for every life · spikes and lava do not hurt'),color:'#7ddc6a',sel:lastDiff==='easy',fn:()=>go('easy')},
              {label:tr('Normalno','Normal'),sub:tr('3 života','3 lives'),color:'#ffc62b',sel:lastDiff==='normal',fn:()=>go('normal')},
              {label:tr('Teško','Hard'),sub:tr('2 života · brži neprijatelji · jači zmaj','2 lives · faster enemies · stronger dragon'),color:'#ff6b5e',sel:lastDiff==='hard',fn:()=>go('hard')},
              {label:tr('Viteški','Knightly'),sub:tr('najteže · 1 život · bez kontrolne tačke · zmaj sa 7 srca','hardest · 1 life · no checkpoint · dragon with 7 hearts'),color:'#b46bff',sel:lastDiff==='knight',fn:()=>go('knight')}],
-    focus:['easy','normal','hard','knight'].indexOf(lastDiff),alt:{label:tr('Nazad','Back'),fn:()=>choosePlayers(order)}});
+    focus:['easy','normal','hard','knight'].indexOf(lastDiff),alt:{label:tr('Nazad','Back'),fn:()=>dailyPending?dailyPickHero():choosePlayers(order)}});
 }
 function cosName(id){const k=COSTUMES.find(x=>x.id===id);return k?tr(k.sr,k.en):'';}
 function cosSummary(c){const a=[];if(c.cos.hat)a.push(cosName(c.cos.hat));if(c.cos.shield)a.push(cosName('stit'));if(c.cos.cape)a.push(cosName('plast'));return a.length?a.join(', '):tr('bez kostima','no costume');}
@@ -1796,14 +1948,14 @@ function drawBg(th){
     const sx=VW-90;ctx.fillStyle='rgba(255,236,170,.95)';circ(ctx,sx,72,28);
     ctx.strokeStyle='rgba(255,236,170,.4)';ctx.lineWidth=6;for(let k=0;k<12;k++){const a=k/12*Math.PI*2+tick*0.003;ctx.beginPath();ctx.moveTo(sx+Math.cos(a)*36,72+Math.sin(a)*36);ctx.lineTo(sx+Math.cos(a)*50,72+Math.sin(a)*50);ctx.stroke();}
     ctx.fillStyle=th.far;ctx.beginPath();ctx.moveTo(0,H);for(let x=0;x<=VW+6;x+=6){const w=x+cam*0.1;ctx.lineTo(x,250-50*Math.abs(Math.sin(w*0.008))-22*Math.sin(w*0.023));}ctx.lineTo(VW,H);ctx.fill();
-    ctx.fillStyle='#a983a8';for(let i=0;i<3;i++){const span=VW+700;const cx0=wrap(i*520+260-cam*0.1,span)-200;const by=205;
+    ctx.fillStyle=th.castle||'#a983a8';for(let i=0;i<3;i++){const span=VW+700;const cx0=wrap(i*520+260-cam*0.1,span)-200;const by=205;
       ctx.fillRect(cx0,by-40,56,60);ctx.fillRect(cx0-14,by-60,18,80);ctx.fillRect(cx0+52,by-54,18,74);
       ctx.beginPath();ctx.moveTo(cx0-17,by-60);ctx.lineTo(cx0-5,by-82);ctx.lineTo(cx0+7,by-60);ctx.fill();ctx.beginPath();ctx.moveTo(cx0+49,by-54);ctx.lineTo(cx0+61,by-76);ctx.lineTo(cx0+73,by-54);ctx.fill();
       for(let k=0;k<56;k+=11)ctx.fillRect(cx0+k,by-48,6,8);}
     ctx.fillStyle=th.near;ctx.beginPath();ctx.moveTo(0,H);for(let x=0;x<=VW+6;x+=6){const w=x+cam*0.35;ctx.lineTo(x,318-18*Math.sin(w*0.012));}ctx.lineTo(VW,H);ctx.fill();
     for(let i=0;i<14;i++){const span=VW+120;const x=wrap(i*83-cam*0.35,span)-60;const y=312-18*Math.sin((x+cam*0.35)*0.012);const hh=40+hash(i,7)*24;
-      ctx.fillStyle='#5f8f4e';ctx.beginPath();ctx.moveTo(x,y-hh);ctx.lineTo(x-14,y);ctx.lineTo(x+14,y);ctx.fill();ctx.fillStyle='#6b4a2a';ctx.fillRect(x-2,y,4,8);}
-    ctx.fillStyle='#a8733a';const fo=wrap(cam*0.7,48);for(let x=-fo;x<VW+48;x+=48)ctx.fillRect(x,346,6,40);ctx.fillRect(0,354,VW,5);ctx.fillRect(0,368,VW,5);
+      ctx.fillStyle=th.tree||'#5f8f4e';ctx.beginPath();ctx.moveTo(x,y-hh);ctx.lineTo(x-14,y);ctx.lineTo(x+14,y);ctx.fill();ctx.fillStyle='#6b4a2a';ctx.fillRect(x-2,y,4,8);}
+    ctx.fillStyle=th.fence||'#a8733a';const fo=wrap(cam*0.7,48);for(let x=-fo;x<VW+48;x+=48)ctx.fillRect(x,346,6,40);ctx.fillRect(0,354,VW,5);ctx.fillRect(0,368,VW,5);
   }else if(lvl.theme==='pecina'){
     for(let i=0;i<26;i++){const span=VW+200;const x=wrap(i*97-cam*0.18,span)-100;const y=60+(i*53)%260;const s=3+(i%4);
       ctx.fillStyle=i%3?'rgba(127,227,255,.35)':'rgba(255,140,230,.35)';ctx.beginPath();ctx.moveTo(x,y-s*2);ctx.lineTo(x+s,y);ctx.lineTo(x,y+s*2);ctx.lineTo(x-s,y);ctx.fill();}
@@ -2177,6 +2329,7 @@ function drawBoss(b){
   ctx.save();ctx.translate(b.x+b.w/2,b.y+b.h);
   if(b.dead){ctx.globalAlpha=Math.max(0,1-b.deadT/70);ctx.translate(0,b.deadT*0.6);}
   if(b.hitT>0&&tick%6<3)ctx.globalAlpha*=0.45;
+  if(b.lv===3)ctx.filter='hue-rotate(250deg) saturate(1.2)';
   ctx.scale(b.face*2.6,2.6);
   // rep
   ctx.fillStyle='#b8322f';ctx.beginPath();ctx.moveTo(-10,-10);ctx.quadraticCurveTo(-22,-7,-26,-16+fl);ctx.quadraticCurveTo(-19,-11,-9,-15);ctx.fill();
@@ -2213,7 +2366,7 @@ function drawBoss(b){
 function render(){
   ctx.setTransform(scale*dpr,0,0,scale*dpr,0,0);
   if(state==='ending'){drawEnding(ctx,VW,H,endT,P().c,fw,P().weapon);return;}
-  const th=THEMES[lvl.theme];
+  const th=THEMES[lvl.pal||lvl.theme];
   drawBg(th);
   const c=Math.round(cam);
   ctx.save();ctx.translate(-c,0);

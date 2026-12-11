@@ -5,7 +5,7 @@
 <h1 align="center">Пут до Краљеве тврђаве</h1>
 
 <p align="center">
-  Platformska igrica za jednog ili više igrača (do 4). Mali vitezovi <b>Vojin</b>, <b>Vukašin</b>, <b>Sanja</b> i <b>Srđan</b> prolaze 10 nivoa,
+  Platformska igrica za jednog ili više igrača (do 4). Mali vitezovi <b>Vojin</b>, <b>Vukašin</b>, <b>Sanja</b> i <b>Srđan</b> prolaze 15 nivoa,
   skupljaju drago kamenje, otvaraju sanduke, bore se mačem sa goblinima i stižu do Kraljeve tvrđave.
 </p>
 
@@ -62,7 +62,8 @@ U glavnom meniju je „Игра преко Блутута“ (Android 13 i novij
 
 - **Težina:** posle izbora igrača bira se **Lako** (5 života, svaki život ima štit koji jednom primi udarac; šiljci, testere i lava ne bole, ali pad u provaliju oduzima život), **Normalno** (3 života) **Teško** (2 života, brži neprijatelji i testere, zmaj ima 5 srca i bljuje više vatre) ili **Viteški**, najteže od svih (1 život, bez kontrolne tačke, još brži neprijatelji, zmaj ima 7 srca i bljuje najviše vatre).
 - **Princeza:** kad vitez pobedi velikog zmaja na kraju 5. nivoa, iz kule izlazi princeza, zahvaljuje mu i čeka ga u Kraljevoj tvrđavi (+500 poena).
-- **Završetak:** posle pobede nad zmajem na 10. nivou princ mačem proglašava igrača vitezom, nebo se puni vatrometom, a onda vitez i princ zajedno ulaze u tvrđavu, gde ih čekaju kralj i kraljica (i princeza).
+- **Kraljeva tvrđava:** posle pobede nad zmajem na 10. nivou princ mačem proglašava igrača vitezom, nebo se puni vatrometom, a onda vitez i princ zajedno ulaze u tvrđavu, gde ih čekaju kralj i kraljica (i princeza).
+- **Drugo poglavlje:** odmah zatim počinje novo poglavlje: Zmajevica je odnela kraljevu krunu. Vitez prolazi nivoe 11–15 do Zmajevog zamka, gde ga čeka Zmajevica (jača od zmaja: brža, sa jednim srcem više). Kad je pobedi i vrati krunu, kralj i kraljica ga proglašavaju legendarnim vitezom.
 - **Kostimi** su skuplji: 800, 1500, 2500 i 4000 kamenčića.
 
 ### Pokloni
@@ -114,8 +115,18 @@ Igra je na srpskom (ćirilica). Na početnom ekranu dugme **🌐 English** gore 
 8. Дубока пећина
 9. Олуја у облацима
 10. Краљева тврђава
+11. Јесења шума
+12. Магловита мочвара
+13. Ледена пећина (klizav led)
+14. Вулкан
+15. Змајев замак (Zmajevica)
 
-Neprijatelji su goblini, ježevi (na njih ne sme da se skoči), mali zmajevi, u pećinama šišmiši koji se obrušavaju, a u nivoima 4, 6 i 10 kornjače sa bodljama (na njih ne sme da se skoči; prvi udarac ih uvuče u oklop na oko 3 sekunde, drugi ih pobeđuje i donosi 150 poena; na lakoj težini dovoljan je jedan udarac). Svi mogu da se obore mačem. Prepreke su provalije, lava, šiljci, kružne testere, opruge i pokretne platforme, a u nivou „Олуја у облацима“ povremeno duva vetar koji gura viteza unazad. Svaki nivo ima drugačiju kombinaciju poklona (magnet, nevidljivost, dupli skok), a nivoi 3, 6 i 9 imaju po tri.
+### Izbor nivoa i dnevni izazov
+
+- **Izbor nivoa:** na početnom ekranu, pod **Изабери ниво**, vide se svi nivoi sa najboljim zvezdicama. Pređeni nivoi se otključavaju i igra može da krene od bilo kog od njih. Posle ažuriranja otključavaju se nivoi do kojih se već stizalo (po tabeli rezultata).
+- **Dnevni izazov:** svaki dan jedan od otključanih nivoa i jedan zadatak: skupi bar 60% dragulja, pobedi bar 60% neprijatelja ili pređi nivo bez gubitka života. Ispunjen izazov jednom dnevno donosi +40 ◆. Igra jedan vitez, a dnevni izazov ne menja sačuvanu igru.
+
+Neprijatelji su goblini, ježevi (na njih ne sme da se skoči), mali zmajevi, u pećinama šišmiši koji se obrušavaju, a u nivoima 4, 6, 10 i 11–15 kornjače sa bodljama (na njih ne sme da se skoči; prvi udarac ih uvuče u oklop na oko 3 sekunde, drugi ih pobeđuje i donosi 150 poena; na lakoj težini dovoljan je jedan udarac). Svi mogu da se obore mačem. Prepreke su provalije, lava, šiljci, kružne testere, opruge i pokretne platforme, a u nivou „Олуја у облацима“ povremeno duva vetar koji gura viteza unazad. Svaki nivo ima drugačiju kombinaciju poklona (magnet, nevidljivost, dupli skok), a nivoi 3, 6 i 9 imaju po tri.
 
 Kontrolna tačka je otprilike na pola nivoa (na najbližem sigurnom tlu). Kad se telefon drži uspravno, pogled je malo udaljen da se vidi više nivoa, a igra predloži okretanje telefona. Na tabletima se slika crta u nešto manjoj rezoluciji da igra ide glatko.
 
