@@ -7,18 +7,21 @@ Naziv aplikacije (najviše 30 znakova):
 Пут до Краљеве тврђаве
 
 Kratak opis (najviše 80 znakova):
-Мали витезови, змај и принцеза! 10 нивоа, 1 до 4 играча, и преко Блутута.
+Мали витезови, змајеви и принцеза! 15 нивоа, дневни изазов, 1 до 4 играча.
 
 Pun opis (najviše 4000 znakova):
 Мали витезови Војин, Вукашин, Сања и Срђан крећу на пут до Краљеве тврђаве!
 
-Пред њима је 10 нивоа: зелена ливада, кристална пећина, облаци, пешчане дине, ледена планина, ватрена тврђава, ноћна шума и олуја у облацима. Скупљај драго камење, отварај сандуке са благом и мачем обарај гоблине, јежеве, шишмише, мале змајеве и корњаче са бодљама. Пази на шиљке, лаву, провалије, кружне тестере и ветар у олуји.
+Пред њима је 15 нивоа: зелена ливада, кристална пећина, облаци, пешчане дине, ледена планина, ватрена тврђава, ноћна шума, олуја у облацима, јесења шума, магловита мочвара, ледена пећина, вулкан и Змајев замак. Скупљај драго камење, отварај сандуке са благом и мачем обарај гоблине, јежеве, шишмише, мале змајеве и корњаче са бодљама. Пази на шиљке, лаву, провалије, кружне тестере и ветар у олуји.
 
 АВАНТУРА
-• Велики змај чува крај 5. и 10. нивоа
-• Спаси принцезу, а на крају те принц пред краљем и краљицом проглашава правим витезом
+• Велики змај чува крај 5. и 10. нивоа, а Змајевица чека у Змајевом замку
+• Спаси принцезу, а принц те пред краљем и краљицом проглашава правим витезом
+• Ново поглавље: Змајевица је однела краљеву круну, врати је и постани Легендарни витез
 • Сруши напукао зид и пронађи тајну собу пуну блага
 • У сваком нивоу освоји од 1 до 3 звездице
+• Изабери ниво: врати се на пређене нивое и скупи све звездице
+• Дневни изазов: сваки дан нов ниво и нов задатак, награда 40 драгуља
 
 ПОКЛОНИ И КОСТИМИ
 • Праћка, па супер праћка са три златне звезде
@@ -44,18 +47,21 @@ App name:
 Road to the King's Castle
 
 Short description (80):
-Little knights, a dragon and a princess! 10 levels, 1–4 players, Bluetooth too.
+Little knights, dragons and a princess! 15 levels, daily challenge, 1–4 players.
 
 Full description:
 Little knights Vojin, Vukašin, Sanja and Srđan set off for the King's Castle!
 
-Ten levels stand in their way: green meadows, a crystal cave, the clouds, sand dunes, an icy mountain, a fire fortress, a night forest and a storm in the clouds. Collect gems, open treasure chests and use your sword against goblins, hedgehogs, bats, little dragons and spiked turtles. Watch out for spikes, lava, pits, spinning saws and the wind in the storm.
+Fifteen levels stand in their way: green meadows, a crystal cave, the clouds, sand dunes, an icy mountain, a fire fortress, a night forest, a storm in the clouds, an autumn forest, a misty swamp, an ice cave, a volcano and the Dragon Castle. Collect gems, open treasure chests and use your sword against goblins, hedgehogs, bats, little dragons and spiked turtles. Watch out for spikes, lava, pits, spinning saws and the wind in the storm.
 
 ADVENTURE
-• A big dragon guards the end of levels 5 and 10
-• Save the princess, and at the end the prince makes you a true knight in front of the King and Queen
+• A big dragon guards the end of levels 5 and 10, and the Dragon Queen waits in the Dragon Castle
+• Save the princess, and the prince makes you a true knight in front of the King and Queen
+• A new chapter: the Dragon Queen stole the King's crown, bring it back and become a Legendary Knight
 • Break cracked walls to find secret rooms full of treasure
 • Earn 1 to 3 stars on every level
+• Level select: replay finished levels and collect all the stars
+• Daily challenge: a new level and a new task every day, worth 40 gems
 
 GIFTS AND COSTUMES
 • A slingshot, then a super slingshot that fires three golden stars
