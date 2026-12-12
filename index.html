@@ -569,7 +569,7 @@ function build(def){
     const X1=x1*T,X2=(x2+1)*T,inA=x=>x>=X1-T&&x<X2;
     L.enemies=L.enemies.filter(e=>!inA(e.bx!=null?e.bx:e.x));L.coins=L.coins.filter(c=>!inA(c.x));L.items=L.items.filter(c=>!inA(c.x));
     L.saws=L.saws.filter(s=>!inA(s.bx));L.movers=L.movers.filter(m=>!(m.bx+m.w>X1-T&&m.bx<X2));
-    L.boss={x:X2-T*5,y:12*T-64,w:76,h:64,vx:0,vy:0,hp:def.boss===3?4:3,max:def.boss===3?4:3,face:-1,t:0,hitT:0,fireT:0,dead:false,deadT:0,active:false,lv:def.boss,x1:X1,x2:X2-T,wall:X2-2};
+    L.boss={x:X2-T*5,y:12*T-64,w:76,h:64,vx:0,vy:0,hp:def.boss===3?3:3,max:def.boss===3?3:3,face:-1,t:0,hitT:0,fireT:0,dead:false,deadT:0,active:false,lv:def.boss,x1:X1,x2:X2-T,wall:X2-2};
   }
   // novi pokloni: magnet, nevidljivost i dupli skok — drugačija kombinacija u svakom nivou
   {const li=Math.max(0,LEVELS.indexOf(def)),cs=L.coins.slice().sort((a,b)=>a.x-b.x);
@@ -899,15 +899,16 @@ function updateBoss(){
   if(!b.active){if(h.x+h.w>b.x1-T*3)b.active=true;else return;}
   if(b.hitT>0)b.hitT--;
   if(b.fireT>0)b.fireT--;
-  const sp=(easy?0.45:knight?1.4:hard?1.15:0.85)*(b.lv===3?1.5:b.lv===2?1.35:1),dx=(h.x+h.w/2)-(b.x+b.w/2);
+  const sp=(easy?0.45:knight?1.4:hard?1.15:0.85)*(b.lv===3?1.2:b.lv===2?1.35:1),dx=(h.x+h.w/2)-(b.x+b.w/2);
   if(b.hitT>32)b.vx=-Math.sign(dx||1)*3.2;
   else if(b.fireT>0)b.vx*=0.85;
   else{b.face=dx>0?1:-1;b.vx=Math.abs(dx)>40?b.face*sp:0;}
   b.x=Math.max(b.x1,Math.min(b.x2-b.w,b.x+b.vx));
   b.vy=Math.min(b.vy+GRAV*0.8,12);b.y+=b.vy;const gy=12*T-b.h;
   if(b.y>=gy){b.y=gy;b.vy=0;if(!easy&&b.t%200===120)b.vy=-8.5;}
-  const every=easy?210:(b.lv===3?95:b.lv===2?105:140)*(knight?0.55:hard?0.7:1)|0;
-  if(b.t%every===0){b.fireT=36;const n=easy?1:(b.lv===3?3:b.lv===2?3:2)+(knight?2:hard?1:0);
+  const every=easy?210:(b.lv===3?119:b.lv===2?105:140)*(knight?0.55:hard?0.7:1)|0;
+  // Zmajevica ne baca novu vatru dok su stare još u vazduhu (najviše 2, a na viteškoj težini 3)
+  if(b.lv===3?((b.cd=(b.cd||0)+1)>=every&&!lvl.fire.length):b.t%every===0){b.cd=0;b.fireT=36;const n=easy?1:b.lv===3?(knight?3:2):(b.lv===2?3:2)+(knight?2:hard?1:0);
     for(let k=0;k<n;k++)lvl.fire.push({x:b.x+b.w/2+b.face*44,y:b.y+12,vx:b.face*(easy?2.8:3.8)*(1-k*0.22),vy:-1.8-k*1.6,life:170});sfx('fire');}
   if(ov(h,b,6)&&!(P().inv2>0)){
     if(h.vy>0&&h.y+h.h-b.y<18+h.vy){hitBoss();h.vy=K.j?-12:-9;h.jumping=K.j;}
@@ -1054,7 +1055,7 @@ function finishLevel(){
   if(LEVELS[pl.level-1].boss===2&&pl.level<LEVELS.length){addScore(2000);return startEnding(()=>prepareTurn(cur,'chapter',prev),'final');}
   if(pl.level>=LEVELS.length){
     pl.done=true;addScore(2000);
-    return startEnding(()=>{const n=pick();if(n<0)return gameOver();prepareTurn(n,'done',prev);});
+    return startEnding(()=>{const n=pick();if(n<0)return gameOver();prepareTurn(n,'done',prev);},'crown');
   }
   prepareTurn(cur,'level',prev);
 }
@@ -1078,7 +1079,7 @@ function updateEnding(){
   }
   if(endT===232)sfx('win');
   if(endT>240&&endT<600&&endT%22===0)boom(60+Math.random()*(VW-120),40+Math.random()*120,['#ffd75e','#ff7aa2','#7fe3ff','#ffffff',c.jacket,c.hat]);
-  for(const p of fw){p.x+=p.vx;p.y+=p.vy;p.vy+=0.035;p.vx*=0.985;p.life--;}
+  for(const p of fw){if(p.heart){p.x+=p.vx+Math.sin((p.life+p.x)*0.08)*0.4;p.y+=p.vy;}else{p.x+=p.vx;p.y+=p.vy;p.vy+=0.035;p.vx*=0.985;}p.life--;}
   fw=fw.filter(p=>p.life>0);
   if(K.jp){K.jp=false;if(endT>40&&endT<640)endT=640;}
   if(endT>=720&&!endCard){endCard=true;
@@ -1096,8 +1097,8 @@ function prepareTurn(i,reason,prev){
   cur=i;const pl=P();
   lvl=build(LEVELS[pl.level]);particles=[];spawnHero();state='card';pl.mag=0;pl.inv2=0;
   if(easy){for(const e of lvl.enemies){e.vx*=0.6;e.spd=0.6;}for(const s of lvl.saws)s.per*=1.5;}
-  if(hard){for(const e of lvl.enemies){e.vx*=1.35;e.spd=1.35;}for(const s of lvl.saws)s.per*=0.75;if(lvl.boss){lvl.boss.hp=lvl.boss.max=lvl.boss.lv===3?6:5;}}
-  if(knight){for(const e of lvl.enemies){e.vx*=1.2;e.spd=1.62;}for(const s of lvl.saws)s.per*=0.8;if(lvl.boss){lvl.boss.hp=lvl.boss.max=lvl.boss.lv===3?8:7;}lvl.cp=null;pl.cp=null;}
+  if(hard){for(const e of lvl.enemies){e.vx*=1.35;e.spd=1.35;}for(const s of lvl.saws)s.per*=0.75;if(lvl.boss){lvl.boss.hp=lvl.boss.max=lvl.boss.lv===3?5:5;}}
+  if(knight){for(const e of lvl.enemies){e.vx*=1.2;e.spd=1.62;}for(const s of lvl.saws)s.per*=0.8;if(lvl.boss){lvl.boss.hp=lvl.boss.max=lvl.boss.lv===3?6:7;}lvl.cp=null;pl.cp=null;}
   const pn=prev!=null?players[prev].c.name:'',nm=pl.c.name;
   const solo=players.length===1;
   let kick='',title=tr('Na redu: ','Your turn: ')+nm;
@@ -1773,7 +1774,7 @@ function drawHero(g,c,x,y,face,walk,air,hurt,weapon,armor,swing,cosO){
   g.restore();
 }
 
-function drawKing(g,x,gy,t){
+function drawKing(g,x,gy,t,noCrown){
   g.save();g.translate(x,gy);g.scale(2,2);
   g.fillStyle='#8a5a2b';g.fillRect(-13,-27,2,27);g.fillStyle='#ffd75e';circ(g,-12,-28,3);
   g.fillStyle='#b3262e';g.beginPath();g.moveTo(-11,0);g.lineTo(-7,-22);g.lineTo(7,-22);g.lineTo(11,0);g.fill();
@@ -1782,8 +1783,18 @@ function drawKing(g,x,gy,t){
   g.fillStyle='#f3c39b';rr(g,-6,-33,12,11,4);g.fill();
   g.fillStyle='#f2f2f2';g.beginPath();g.moveTo(-6.5,-26);g.quadraticCurveTo(0,-13,6.5,-26);g.fill();
   g.fillStyle='#1a1a24';g.fillRect(-3,-30,1.6,2);g.fillRect(1.6,-30,1.6,2);
-  g.fillStyle='#ffd75e';g.beginPath();g.moveTo(-6,-33);g.lineTo(-6,-39);g.lineTo(-3,-35.5);g.lineTo(0,-40);g.lineTo(3,-35.5);g.lineTo(6,-39);g.lineTo(6,-33);g.fill();
-  g.fillStyle='#e23b3b';circ(g,0,-35.5,1.2);
+  if(noCrown){g.fillStyle='#e9e9ee';rr(g,-6.5,-34.5,13,4,2);g.fill();}
+  else{g.fillStyle='#ffd75e';g.beginPath();g.moveTo(-6,-33);g.lineTo(-6,-39);g.lineTo(-3,-35.5);g.lineTo(0,-40);g.lineTo(3,-35.5);g.lineTo(6,-39);g.lineTo(6,-33);g.fill();
+  g.fillStyle='#e23b3b';circ(g,0,-35.5,1.2);}
+  g.restore();
+}
+// kraljeva kruna (dno krune je na y)
+function drawCrown(g,x,y,s,t){
+  g.save();g.translate(x,y);g.scale(s,s);
+  g.fillStyle='#ffd75e';g.beginPath();g.moveTo(-6,0);g.lineTo(-6,-6);g.lineTo(-3,-2.5);g.lineTo(0,-7);g.lineTo(3,-2.5);g.lineTo(6,-6);g.lineTo(6,0);g.fill();
+  g.fillStyle='#e0a92e';g.fillRect(-6,-1.4,12,1.4);
+  g.fillStyle='#e23b3b';circ(g,0,-2.5,1.2);g.fillStyle='#7fe3ff';circ(g,-3.6,-1.2,0.8);circ(g,3.6,-1.2,0.8);
+  if(t!=null){g.globalAlpha=0.5+0.5*Math.sin(t*0.2);g.fillStyle='#ffffff';g.fillRect(-0.4,-10,0.8,2.4);g.fillRect(-1.2,-9.2,2.4,0.8);g.globalAlpha=1;}
   g.restore();
 }
 function drawPrince(g,x,gy,t,face,sw,walk){
@@ -1875,6 +1886,7 @@ function drawPrincessScene(g,W,H,t,c,fw,weapon){
 }
 function drawEnding(g,W,H,t,c,fw,weapon){
   if(endKind==='princess')return drawPrincessScene(g,W,H,t,c,fw,weapon);
+  if(endKind==='crown')return drawCrownScene(g,W,H,t,c,fw,weapon);
   const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#1b1240');gr.addColorStop(1,'#8a3a5c');g.fillStyle=gr;g.fillRect(0,0,W,H);
   g.fillStyle='#ffffff';for(let i=0;i<40;i++){g.globalAlpha=.3+.7*Math.abs(Math.sin(t*0.03+i));g.fillRect((i*97)%W,(i*53)%170,2,2);}g.globalAlpha=1;
   const gy=H-60,cx=W/2,cw=Math.min(W-30,460),x0=cx-cw/2;
@@ -1931,6 +1943,63 @@ function drawEnding(g,W,H,t,c,fw,weapon){
     g.textAlign='center';g.font='800 '+fs+'px "Rubik",sans-serif';g.lineWidth=6;g.strokeStyle='#130c2a';
     const bt=cyr(tr('Bravo, '+c.voc+'!','Well done, '+c.name+'!'));g.strokeText(bt,cx,64);g.fillStyle=c.hat;g.fillText(bt,cx,64);
     g.font='16px "Nunito",sans-serif';g.lineWidth=4;const st=cyr(tr(c.f?'Sada si prava vitežica!':'Sada si pravi vitez!','Now you are a true knight!'));g.strokeText(st,cx,92);g.fillStyle='#ffffff';g.fillText(st,cx,92);
+    g.globalAlpha=1;
+  }
+}
+
+// kraj 15. nivoa: vitez u prestonoj dvorani vraća krunu kralju, a kraljica, princeza i princ se raduju
+function drawCrownScene(g,W,H,t,c,fw,weapon){
+  const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#3b1f4f');gr.addColorStop(1,'#a0525e');g.fillStyle=gr;g.fillRect(0,0,W,H);
+  const gy=H-60,cx=W/2;
+  // prozori i stubovi
+  for(let i=0;i<5;i++){const x=cx+(i-2)*Math.min(150,W/5);
+    g.fillStyle='rgba(255,226,140,.18)';rr(g,x-20,60,40,110,20);g.fill();g.fillStyle='rgba(255,226,140,.35)';rr(g,x-14,68,28,96,14);g.fill();
+    g.fillStyle='#5a3a5e';g.fillRect(x+Math.min(75,W/10)-12,40,24,gy-40);g.fillStyle='#6d4a70';g.fillRect(x+Math.min(75,W/10)-16,40,32,10);}
+  // zastave u bojama viteza
+  for(const side of [-1,1]){const bx=cx+side*Math.min(220,W*0.36);const wv=Math.sin(t*0.08+side)*3;
+    g.fillStyle=c.jacket;g.beginPath();g.moveTo(bx-18,30);g.lineTo(bx+18,30);g.lineTo(bx+18,120+wv);g.lineTo(bx,106+wv);g.lineTo(bx-18,120+wv);g.fill();
+    g.fillStyle=c.hat;circ(g,bx,62,7);}
+  // podijum i tepih
+  g.fillStyle='#4a2e3e';g.fillRect(0,gy,W,H-gy);g.fillStyle='#7a5266';g.fillRect(0,gy,W,4);
+  g.fillStyle='#b3262e';g.fillRect(cx-150,gy+4,300,H-gy);g.fillStyle='#ffd75e';g.fillRect(cx-150,gy+4,4,H-gy);g.fillRect(cx+146,gy+4,4,H-gy);
+  // presto
+  const KX=cx+70;
+  g.fillStyle='#8a5a2b';rr(g,KX-34,gy-128,68,128,12);g.fill();g.fillStyle='#b3262e';rr(g,KX-24,gy-116,48,90,10);g.fill();
+  g.fillStyle='#ffd75e';circ(g,KX-30,gy-128,6);circ(g,KX+30,gy-128,6);circ(g,KX,gy-134,7);
+  const joy=t>235,jump=k=>joy&&t<640?Math.abs(Math.sin(t*0.14+k))*16:0;
+  // u pozadini: princ levo, kraljica i princeza desno; raduju se kad kralj dobije krunu
+  g.save();g.globalAlpha=0.95;
+  g.save();g.translate(0,-jump(0));drawPrince(g,cx-150,gy,t,1,joy?-2.4+Math.sin(t*0.3)*0.4:-1.35,false);g.restore();
+  g.save();g.translate(0,-jump(1.3));drawQueen(g,KX+76,gy,t);g.restore();
+  g.save();g.translate(0,-jump(2.4));drawPrincess(g,KX+124,gy,t,-1,false);g.restore();
+  g.restore();
+  // kralj: bez krune dok mu je vitez ne vrati
+  const crowned=t>=225;
+  drawKing(g,KX,gy,t,!crowned);
+  // vitez ulazi sa krunom, kleči i pruža je kralju
+  const VX=KX-78;let kx,walk=false,kneel=false;
+  if(t<90){kx=-30+(t/90)*(VX+30);walk=true;}else kx=VX;
+  if(t>=100&&t<260)kneel=true;
+  g.save();
+  if(kneel){g.translate(kx,gy-46);g.scale(2,1.55);drawHero(g,c,-11,0,1,0,false,false,weapon);}
+  else{g.translate(kx,gy-60);g.scale(2,2);drawHero(g,c,-11,0,1,walk?t*0.35:0,false,false,weapon);}
+  g.restore();
+  // kruna: iznad glave viteza, pa ispružena napred, pa leti na kraljevu glavu
+  if(!crowned){let x,y;
+    if(t<100){x=kx;y=gy-66+Math.sin(t*0.2)*2;}
+    else if(t<150){const u=(t-100)/50;x=kx+u*26;y=gy-66+u*12;}
+    else{const u=Math.min(1,(t-150)/75),e=u*u*(3-2*u);x=kx+26+(KX-kx-26)*e;y=gy-54+(-12)*e-Math.sin(u*Math.PI)*46;}
+    drawCrown(g,x,y,2,t);}
+  if(t>=225&&t<260){const k=(t-225)/35;g.globalAlpha=1-k;g.fillStyle='#ffe27a';for(let i=0;i<14;i++){const a=i/14*Math.PI*2;circ(g,KX+Math.cos(a)*(14+k*42),gy-72+Math.sin(a)*(14+k*42),3);}g.globalAlpha=1;}
+  if(t>=110&&t<215)bubble(g,kx+10,gy-104,cyr(tr('Kralju, '+gw(c,'vratio','vratila')+' sam vam krunu!','Your Majesty, I brought back your crown!')),W);
+  if(t>=245&&t<420)bubble(g,KX,gy-112,cyr(tr('Hvala ti, '+gw(c,'hrabri viteže','hrabra vitežice')+'!','Thank you, brave knight!')),W);
+  if(joy&&t<600&&t%10===0){const who=[cx-150,KX+76,KX+124][(t/10|0)%3];fw.push({x:who,y:gy-80,vx:(Math.random()-.5)*0.6,vy:-0.9-Math.random()*0.5,life:80,max:80,col:'#ff7aa2',heart:true});}
+  for(const p of fw){g.globalAlpha=Math.max(0,p.life/p.max);if(p.heart)heartAt(g,p.x,p.y,6,p.col);else{g.fillStyle=p.col;g.fillRect(p.x-1.5,p.y-1.5,3,3);}}g.globalAlpha=1;
+  if(t>540){
+    g.globalAlpha=Math.min(1,(t-540)/30);const fs=Math.min(42,W/9);
+    g.textAlign='center';g.font='800 '+fs+'px "Rubik",sans-serif';g.lineWidth=6;g.strokeStyle='#130c2a';
+    const bt=cyr(tr('Bravo, '+c.voc+'!','Well done, '+c.name+'!'));g.strokeText(bt,cx,64);g.fillStyle=c.hat;g.fillText(bt,cx,64);
+    g.font='16px "Nunito",sans-serif';g.lineWidth=4;const st=cyr(tr(gw(c,'Sada si legendarni vitez!','Sada si legendarna vitežica!'),'Now you are a legendary knight!'));g.strokeText(st,cx,92);g.fillStyle='#ffffff';g.fillText(st,cx,92);
     g.globalAlpha=1;
   }
 }
