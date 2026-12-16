@@ -469,10 +469,11 @@ public class MainActivity extends Activity {
     /** "Nazad" pauzira igru (kao taster P); kad je otvoren meni, izlazi iz aplikacije. */
     private void handleBack() {
         web.evaluateJavascript(
-                "(function(){var c=document.getElementById('card');"
+                "(function(){if(window.appBack)return window.appBack();var c=document.getElementById('card');"
                         + "if(c&&c.hidden){window.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyP'}));return 'paused';}"
                         + "return 'menu';})()",
-                result -> { if (result != null && result.contains("menu")) finish(); });
+                // izlaz samo sa naslovnog ekrana; pauza, podmeniji i kartice u igri ostaju u aplikaciji
+                result -> { if (result != null && (result.contains("exit") || result.contains("menu"))) finish(); });
     }
 
     @Override

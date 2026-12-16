@@ -181,6 +181,7 @@ body{height:100%;background:var(--bg);color:var(--ink);font-family:var(--body);o
 }
 @media (hover:hover) and (pointer:fine){.pad,.pad .dirs{display:none!important}}
 @media (max-height:520px) and (orientation:landscape) and (max-width:830px){body.tt .card{left:130px;right:12px;max-width:560px}}
+@media (max-height:400px) and (orientation:landscape){body.tt #cHint{display:none}}
 @media (prefers-reduced-motion:reduce){.pl{transition:none}.stars span{animation:none}}
 </style>
 </head>
@@ -1085,7 +1086,7 @@ function updateEnding(){
   if(endT>=720&&!endCard){endCard=true;
     const legend=P().level>=LEVELS.length;
     if(legend)showCard({kick:tr('Zmajev zamak','Dragon Castle'),title:tr(gw(c,'Legendarni vitez!','Legendarna vitežica!'),'A legendary knight!'),color:c.jacket,heroes:[c],stars:P().lastStars,
-      info:tr(gw(c,'Pobedio','Pobedila')+' si Zmajevicu i '+gw(c,'vratio','vratila')+' kraljevu krunu. Kralj i kraljica te proglašavaju legendarnim '+gw(c,'vitezom','vitežicom')+'! +2000 poena','You beat the Dragon Queen and brought back the King\'s crown. The King and Queen name you a legendary knight! +2000 points'),btn:tr('Dalje','Next'),go:()=>{hideCard();endAfter();}});
+      info:tr(gw(c,'Pobedio','Pobedila')+' si Zmajevicu i '+gw(c,'vratio','vratila')+' kraljevu krunu. Kralj i kraljica te proglašavaju '+gw(c,'legendarnim vitezom','legendarnom vitežicom')+'! +2000 poena','You beat the Dragon Queen and brought back the King\'s crown. The King and Queen name you a legendary knight! +2000 points'),btn:tr('Dalje','Next'),go:()=>{hideCard();endAfter();}});
     else showCard({kick:tr('Kraljeva tvrđava',"King's Castle"),title:tr(gw(c,'Pravi vitez!','Prava vitežica!'),'A true knight!'),color:c.jacket,heroes:[c],stars:P().lastStars,
       info:tr('Princ je proglasio '+(c.acc||c.name)+' '+gw(c,'vitezom','vitežicom')+', a kralj i kraljica su vas dočekali u tvrđavi. +2000 poena','The prince knighted '+c.name+', and the King and Queen welcomed you in the castle. +2000 points'),btn:tr('Dalje','Next'),go:()=>{hideCard();endAfter();}});}
 }
@@ -1445,6 +1446,16 @@ function dailyGift(){
     info:tr('Dobijaš ◆ '+n+' za kostime.','You get ◆ '+n+' for costumes.')+(streak>1?tr(' Dolaziš '+streak+'. dan zaredom, zato je poklon veći!',' Day '+streak+' in a row, so the gift is bigger!'):tr(' Dođi i sutra po novi poklon.',' Come back tomorrow for another one.')),
     btn:tr('Uzmi poklon','Take the gift'),go:()=>{addBank(n);sfx('life');showTitle();}});
 }
+// dugme "nazad" na telefonu (poziva ga MainActivity): u igri pauza, u pauzi nastavak, u podmeniju povratak, na naslovnom ekranu izlaz
+window.appBack=function(){
+  if(card.hidden){if(state==='play')togglePause();return 'ok';}
+  if(state==='paused'){togglePause();return 'ok';}
+  if(titleCard)return 'exit';
+  const vis=[...card.querySelectorAll('button')].filter(b=>b.getClientRects().length);
+  const b=vis.find(b=>/^(Назад|Back|Изађи|Exit|Готово|Done|Главни мени|Main menu)$/.test(b.innerText.trim()));
+  if(b){b.click();return 'ok';}
+  return 'ok';
+};
 function togglePause(){
   if(state==='play'){state='paused';showCard({kick:tr('Pauza','Paused'),title:tr('Odmor','Break time'),color:P().c.jacket,heroes:[P().c],info:tr('Igra stoji dok ne nastaviš.','The game waits until you continue.'),btn:tr('Nastavi','Continue'),go:()=>{hideCard();state='play';},
     alt:{label:tr('Izađi','Exit'),fn:()=>showTitle()}});}
