@@ -279,8 +279,9 @@ const COSTUMES=[
 ];
 let owned=store.get('ptv-kostimi-kupljeni',[]);if(!Array.isArray(owned))owned=[];
 // ljubimci: lete pored viteza i privlače drago kamenje iz blizine
-const PETS=[{id:'soko',sr:'Sokolić',en:'Little Falcon',price:150,r:80},{id:'sova',sr:'Sovica',en:'Little Owl',price:250,r:110},{id:'zmajce',sr:'Zmajče',en:'Baby Dragon',price:400,r:145}];
+const PETS=[{id:'leptir',sr:'Leptirić',en:'Butterfly',price:100,r:65},{id:'soko',sr:'Sokolić',en:'Little Falcon',price:150,r:80},{id:'sova',sr:'Sovica',en:'Little Owl',price:250,r:110},{id:'papagaj',sr:'Papagaj',en:'Parrot',price:400,r:145}];
 let pets=store.get('ptv-ljubimci',{own:[],sel:''});if(!pets||!Array.isArray(pets.own))pets={own:[],sel:''};
+pets.own=pets.own.filter(id=>PETS.some(p=>p.id===id));if(pets.sel&&!pets.own.includes(pets.sel))pets.sel='';
 let pet={x:0,y:0,t:0};
 function petDef(){return pets.sel?PETS.find(p=>p.id===pets.sel):null;}
 {const wear=store.get('ptv-kostimi',{})||{};
@@ -609,7 +610,7 @@ function addMiniArena(L,def){
   for(let i=0;i<3;i++)L.coins.push({x:(at+N-1)*T+T/2+i*T,y:(fy-2)*T+T/2,got:false,k:'m'+i});
   const hp=easy?2:knight?5:hard?4:3,k=def.mini;
   L.mini={x:(at+13)*T,y:fy*T-52,w:40,h:52,vx:0,vy:0,hp,max:hp,face:-1,t:0,hitT:0,dead:false,deadT:0,active:false,
-    x1:(at+1)*T,x2:gx*T,gx,gy0:0,gy1:fy-1,fy,lv:k,jumpCd:120,
+    x1:(at+1)*T,x2:gx*T,gx,gy0:0,gy1:fy-1,fy,lv:k,jumpCd:120,atkCd:60,wind:0,swing:0,
     name:k===1?tr('Goblin poglavica','Goblin Chief'):k===2?tr('Pećinski goblin','Cave Goblin'):tr('Ledeni goblin','Ice Goblin')};
   L.arena=[at,at+N];
 }
@@ -629,8 +630,15 @@ function updateMini(){
   if(!m.active){if(h.x>m.x1+T*2)m.active=true;else return;}
   if(m.hitT>0)m.hitT--;
   const sp=easy?0.55:knight?1.35:hard?1.1:0.85,dx=(h.x+h.w/2)-(m.x+m.w/2),gy=m.fy*T-m.h;
-  if(m.hitT<35&&m.y>=gy-1){m.face=dx>0?1:-1;m.vx=Math.abs(dx)>20?m.face*sp:0;
-    if(!easy&&--m.jumpCd<=0){m.jumpCd=150+(m.t%60);m.vy=-9.5;m.vx=m.face*2.6;sfx('jump');}}
+  if(m.atkCd>0)m.atkCd--;
+  if(m.wind>0){m.vx*=0.8;if(--m.wind===0){m.swing=14;sfx('swing');}}
+  else if(m.swing>0){m.vx=0;m.swing--;
+    const hb={x:m.face>0?m.x+m.w-8:m.x-46,y:m.y+6,w:54,h:m.h-6};
+    if(ov(h,hb)&&h.inv<=0&&!(P().inv2>0)){hurt();if(state==='play')h.vx=m.face*6;}
+    if(m.swing===0)m.atkCd=easy?170:knight?75:hard?95:120;}
+  else if(m.hitT<35&&m.y>=gy-1){m.face=dx>0?1:-1;m.vx=Math.abs(dx)>20?m.face*sp:0;
+    if(!m.atkCd&&Math.abs(dx)<66&&Math.abs((h.y+h.h)-(m.y+m.h))<40){m.wind=easy?40:30;m.vx=0;}
+    else if(!easy&&--m.jumpCd<=0){m.jumpCd=150+(m.t%60);m.vy=-9.5;m.vx=m.face*2.6;sfx('jump');}}
   m.x=Math.max(m.x1,Math.min(m.x2-m.w,m.x+m.vx));
   m.vy=Math.min(m.vy+GRAV*0.8,12);m.y+=m.vy;
   if(m.y>=gy){if(m.vy>6){puff(m.x+m.w/2,m.fy*T,10,'#d8d2c4');sfx('stomp');}m.y=gy;m.vy=0;}
@@ -654,13 +662,20 @@ function drawPet(g,id,x,y,t,face,S=1){
     g.fillStyle='#9a7a5a';g.beginPath();g.moveTo(-7,-6);g.lineTo(-6,-12);g.lineTo(-3,-7);g.fill();g.beginPath();g.moveTo(7,-6);g.lineTo(6,-12);g.lineTo(3,-7);g.fill();
     g.fillStyle='#fff';circ(g,-3,-4,3.2);circ(g,3,-4,3.2);g.fillStyle='#ffb02e';circ(g,-3,-4,1.9);circ(g,3,-4,1.9);g.fillStyle='#1d1d26';circ(g,-2.6,-4,1);circ(g,3.4,-4,1);
     g.fillStyle='#ffb02e';g.beginPath();g.moveTo(-1.2,-1.5);g.lineTo(1.2,-1.5);g.lineTo(0,1);g.fill();
+  }else if(id==='leptir'){
+    const w=0.35+Math.abs(Math.sin(t*0.35))*0.65;
+    g.fillStyle='#ff8ad8';g.beginPath();g.ellipse(-4,-4,7,5*w+1,-0.5,0,Math.PI*2);g.fill();g.beginPath();g.ellipse(4,-4,7,5*w+1,0.5,0,Math.PI*2);g.fill();
+    g.fillStyle='#ffd75e';g.beginPath();g.ellipse(-3,3,4.5,3*w+1,0.4,0,Math.PI*2);g.fill();g.beginPath();g.ellipse(3,3,4.5,3*w+1,-0.4,0,Math.PI*2);g.fill();
+    g.fillStyle='#fff';circ(g,-5,-5,1.4);circ(g,5,-5,1.4);
+    g.fillStyle='#3a2a4a';ell(g,0,0,1.6,6);g.strokeStyle='#3a2a4a';g.lineWidth=0.9;g.beginPath();g.moveTo(0,-5);g.lineTo(-3,-10);g.moveTo(0,-5);g.lineTo(3,-10);g.stroke();
   }else{
-    g.fillStyle='#7a3fb0';g.beginPath();g.moveTo(-3,-2);g.lineTo(-10,-6-fl*8);g.lineTo(-6,-3-fl*4);g.lineTo(-1,-8-fl*9);g.lineTo(2,-2);g.fill();
-    g.fillStyle='#3f9a5c';g.beginPath();g.moveTo(-6,2);g.quadraticCurveTo(-13,2,-14,-3);g.quadraticCurveTo(-10,0,-5,0);g.fill();
-    g.fillStyle='#5cc77a';ell(g,0,1,7.5,5.5);g.fillStyle='#d6f5b8';ell(g,1,3,4.5,2.5);
-    g.fillStyle='#5cc77a';circ(g,7,-3,4.5);g.fillStyle='#fff';circ(g,8,-4.2,1.8);g.fillStyle='#1d1d26';circ(g,8.5,-4.2,1);
-    g.fillStyle='#ffe27a';g.beginPath();g.moveTo(5,-7);g.lineTo(5.5,-10);g.lineTo(7,-7.5);g.fill();
-    if(t%90<20){g.fillStyle='rgba(255,140,40,.85)';circ(g,13,-2,1.8+(t%90)/12);g.fillStyle='rgba(255,226,122,.9)';circ(g,12.5,-2,1);}
+    g.fillStyle='#2f8fe0';g.beginPath();g.moveTo(-6,2);g.lineTo(-15,8);g.lineTo(-13,4);g.lineTo(-16,3);g.lineTo(-7,-1);g.fill();
+    g.fillStyle='#ffd23a';g.beginPath();g.moveTo(-2,-1);g.lineTo(-11,-7-fl*7);g.lineTo(-4,3);g.fill();
+    g.fillStyle='#e8343a';ell(g,0,1,7,6);g.fillStyle='#ff6b4a';ell(g,2,3,4,3);
+    g.fillStyle='#e8343a';circ(g,6,-4,4.6);g.fillStyle='#fff';circ(g,7,-5,2);g.fillStyle='#1d1d26';circ(g,7.6,-5,1);
+    g.fillStyle='#f3efe2';g.beginPath();g.moveTo(9.5,-5.5);g.quadraticCurveTo(14,-5,12,-1);g.lineTo(9.5,-2.5);g.fill();
+    g.fillStyle='#2f8fe0';g.beginPath();g.moveTo(1,-2);g.lineTo(-7,-10-fl*8);g.lineTo(4,0);g.fill();
+    g.fillStyle='#ffd23a';g.beginPath();g.moveTo(3,-8);g.lineTo(5,-12);g.lineTo(6,-8);g.fill();
   }
   g.restore();
 }
@@ -683,7 +698,10 @@ function drawMini(m){
   const S=2.3;ctx.scale(S,S);
   // senka i telo velikog goblina (isti crtež kao mali goblin, uvećan)
   const tint={1:null,2:'#8aa0a8',3:'#9fd6f0'}[m.lv];
-  drawEnemy({type:'buba',x:-12,y:-20,h:20,w:24,face:m.face,t:m.t*(Math.abs(m.vx)>0.2?1:0.3),dead:false,tint});
+  const club=m.wind>0?-1.3-Math.sin(m.t*0.6)*0.1:m.swing>0?-1.3+(14-m.swing)/14*3:null;
+  drawEnemy({type:'buba',x:-12,y:-20,h:20,w:24,face:m.face,t:m.t*(Math.abs(m.vx)>0.2?1:0.3),dead:false,tint,club});
+  if(m.swing>0&&m.swing<12){ctx.save();if(m.face<0)ctx.scale(-1,1);ctx.strokeStyle='rgba(255,255,255,'+(m.swing/14)+')';ctx.lineWidth=2;ctx.beginPath();ctx.arc(8,-10,17,-1.1,1.2);ctx.stroke();ctx.restore();}
+  if(m.wind>0&&!m.dead){ctx.save();ctx.fillStyle=tick%10<5?'#ff5e7e':'#ffe27a';ctx.font='900 12px "Rubik",sans-serif';ctx.textAlign='center';ctx.fillText('!',0,-40);ctx.restore();}
   // kaciga sa rogovima i kruna poglavice
   ctx.save();if(m.face<0)ctx.scale(-1,1);const bb=Math.abs(Math.sin(m.t*0.25))*1.5;ctx.translate(0,-bb);
   ctx.fillStyle='#8a8f9c';ctx.beginPath();ctx.moveTo(-9,-23);ctx.quadraticCurveTo(-9,-31,1,-31);ctx.quadraticCurveTo(10,-31,9,-23);ctx.closePath();ctx.fill();
@@ -1532,7 +1550,7 @@ function cosSummary(c){const a=[];if(c.cos.hat)a.push(cosName(c.cos.hat));if(c.c
 function showCostumes(focus){
   showCard({kick:tr('Kostimi','Costumes'),title:tr('Garderoba','Wardrobe'),color:'#ffc62b',
     info:tr('U kasici imaš ◆ '+bank+'. Svaki dragi kamen iz igre ide u kasicu.','You have ◆ '+bank+' in your piggy bank. Every gem you collect goes in.'),
-    options:HEROES.map((c,i)=>({label:c.name,sub:cosSummary(c),hero:c,color:c.jacket,fn:()=>showHeroCostume(i)})).concat([{label:tr('Ljubimci','Pets'),sub:petDef()?'✓ '+tr(petDef().sr,petDef().en):tr('Sokolić, Sovica, Zmajče','Falcon, Owl, Dragon'),pet:pets.sel||'zmajce',color:'#5cc77a',fn:()=>showPets()}]),
+    options:HEROES.map((c,i)=>({label:c.name,sub:cosSummary(c),hero:c,color:c.jacket,fn:()=>showHeroCostume(i)})).concat([{label:tr('Ljubimci','Pets'),sub:petDef()?'✓ '+tr(petDef().sr,petDef().en):tr('Leptirić, Sokolić, Sovica, Papagaj','Butterfly, Falcon, Owl, Parrot'),pet:pets.sel||'papagaj',color:'#5cc77a',fn:()=>showPets()}]),
     focus,btn:tr('Nazad','Back'),go:()=>showTitle(),links:gemAdLinks(()=>showCostumes(focus))});
 }
 function showHeroCostume(i,focus){
@@ -2324,7 +2342,7 @@ function drawEnemy(e){
     ctx.beginPath();ctx.moveTo(-8,-21);ctx.lineTo(-14,-25);ctx.lineTo(-7,-18);ctx.fill();ctx.beginPath();ctx.moveTo(8,-21);ctx.lineTo(14,-25);ctx.lineTo(7,-18);ctx.fill();
     ctx.fillStyle='#fff';circ(ctx,-2,-20,2.6);circ(ctx,4,-20,2.6);ctx.fillStyle='#1a1a24';circ(ctx,-1,-20,1.3);circ(ctx,5,-20,1.3);
     ctx.fillStyle='#fff';ctx.fillRect(0,-15.5,1.6,1.6);ctx.fillRect(3,-15.5,1.6,1.6);
-    ctx.save();ctx.translate(8,-10);ctx.rotate(0.5+Math.sin(e.t*0.2)*0.25);ctx.fillStyle='#8a5a2b';rr(ctx,-2,-14,5,15,2);ctx.fill();ctx.fillStyle='#6b4a2a';circ(ctx,0.5,-13,3.5);ctx.restore();
+    ctx.save();ctx.translate(8,-10);ctx.rotate(e.club!=null?e.club:0.5+Math.sin(e.t*0.2)*0.25);ctx.fillStyle='#8a5a2b';rr(ctx,-2,-14,5,15,2);ctx.fill();ctx.fillStyle='#6b4a2a';circ(ctx,0.5,-13,3.5);ctx.restore();
     ctx.restore();
   }else if(e.type==='kornj'){
     // kornjača sa bodljama
