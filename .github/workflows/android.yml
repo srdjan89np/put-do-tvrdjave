@@ -37,7 +37,7 @@ jobs:
           # U aplikaciji su fontovi lokalni: bez učitavanja Google Fonts.
           sed -i '/fonts.googleapis.com\|fonts.gstatic.com/d' "$ASSETS/index.html"
 
-      - name: Pripremi ključ za potpis (ako postoji)
+      - name: Pripremi ključ za potpis
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |
@@ -45,7 +45,8 @@ jobs:
             echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
             echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
           else
-            echo "Nema ključa u tajnama, APK se potpisuje debug ključem."
+            echo "::error::Nema ključa za potpis u GitHub tajnama (ANDROID_KEYSTORE_BASE64). Build se prekida."
+            exit 1
           fi
 
       - name: Napravi APK i AAB

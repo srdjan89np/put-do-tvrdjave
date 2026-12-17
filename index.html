@@ -1497,7 +1497,7 @@ function netEvent(ev){
   if(host){
     if(m.t==='hello'){
       if(NET.on||NET.lobby.length>=4){netSend({t:'full'},ev.id);return;}
-      let h=m.hero;const used=NET.lobby.map(x=>x.hero);if(used.includes(h))h=[0,1,2,3].find(k=>!used.includes(k));
+      let h=m.hero;if(!Number.isInteger(h)||h<0||h>=HEROES.length)h=-1;const used=NET.lobby.map(x=>x.hero);if(h<0||used.includes(h))h=[0,1,2,3].find(k=>!used.includes(k));
       NET.lobby.push({dev:ev.id,hero:h});
       netSend({t:'welcome',me:ev.id,lobby:NET.lobby},ev.id);netSend({t:'lobby',lobby:NET.lobby});netLobby();return;
     }

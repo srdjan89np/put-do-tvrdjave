@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="apk/put-do-tvrdjave.apk?raw=1"><b>📱 Preuzmi APK za Android</b></a>
+  <a href="https://github.com/srdjan89np/put-do-tvrdjave/releases/latest/download/put-do-tvrdjave.apk"><b>📱 Preuzmi APK za Android</b></a>
   &nbsp;·&nbsp;
   <a href="https://srdjan89np.github.io/put-do-tvrdjave/"><b>🎮 Igraj u pregledaču</b></a>
 </p>
@@ -132,7 +132,7 @@ Kontrolna tačka je otprilike na pola nivoa (na najbližem sigurnom tlu). Kad se
 
 ## Instalacija na Android
 
-1. Na telefonu otvori link **Preuzmi APK** iznad. APK je u folderu [`apk/`](apk/), a svaka nova verzija je i u [Releases](https://github.com/srdjan89np/put-do-tvrdjave/releases).
+1. Na telefonu otvori link **Preuzmi APK** iznad. Link uvek vodi na najnoviju verziju iz [Releases](https://github.com/srdjan89np/put-do-tvrdjave/releases).
 2. Otvori preuzeti fajl `put-do-tvrdjave.apk`.
 3. Ako telefon pita, dozvoli instaliranje aplikacija iz ovog izvora.
 4. Igrica se zove **„Пут до тврђаве“**. Igra radi i bez interneta, samo se tada ne prikazuje reklamni baner.
@@ -163,7 +163,6 @@ Cela igrica je jedan fajl, [`index.html`](index.html): HTML, CSS i JavaScript be
 
 ```
 index.html                  igrica
-apk/put-do-tvrdjave.apk     gotov Android APK (sa reklamnim banerom)
 icon.png                    ikonica
 android/                    Android aplikacija (WebView koji otvara index.html + AdMob baner)
 scripts/fetch-fonts.sh      preuzima fontove Rubik i Nunito (ćirilica) za rad bez interneta
@@ -207,4 +206,4 @@ Na vrhu skripte u `index.html`:
 
 ### Potpis aplikacije
 
-APK se potpisuje stalnim test ključem `android/app/debug.keystore`, da bi nove verzije mogle da se instaliraju preko starih. Za sopstveni ključ dodaj u **Settings → Secrets and variables → Actions** tajne `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` i `ANDROID_KEY_PASSWORD`. Posle promene ključa staru aplikaciju treba jednom obrisati sa telefona.
+APK i AAB se potpisuju sopstvenim ključem iz GitHub tajni (**Settings → Secrets and variables → Actions**): `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` i `ANDROID_KEY_PASSWORD`. Bez njih se build prekida. Ključ se nikad ne stavlja u repozitorijum. Od verzije 4.7 koristi se novi ključ, pa staru aplikaciju sa GitHub-a treba jednom obrisati sa telefona.
