@@ -22,6 +22,8 @@ Pun opis (najviše 4000 znakova):
 • У сваком нивоу освоји од 1 до 3 звездице
 • Изабери ниво: врати се на пређене нивое и скупи све звездице
 • Дневни изазов: сваки дан нов ниво и нов задатак, награда 40 драгуља
+• Мини-шефови: велики гоблини чекају на 3, 8. и 13. нивоу
+• Љубимци: Лептирић, Соколић, Совица и Папагај помажу да скупиш драго камење
 
 ПОКЛОНИ И КОСТИМИ
 • Праћка, па супер праћка са три златне звезде
@@ -62,6 +64,8 @@ ADVENTURE
 • Earn 1 to 3 stars on every level
 • Level select: replay finished levels and collect all the stars
 • Daily challenge: a new level and a new task every day, worth 40 gems
+• Mini-bosses: big goblins wait on levels 3, 8 and 13
+• Pets: Butterfly, Falcon, Owl and Parrot help you collect gems
 
 GIFTS AND COSTUMES
 • A slingshot, then a super slingshot that fires three golden stars
