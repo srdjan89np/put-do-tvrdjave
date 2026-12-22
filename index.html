@@ -284,6 +284,7 @@ let pets=store.get('ptv-ljubimci',{own:[],sel:''});if(!pets||!Array.isArray(pets
 pets.own=pets.own.filter(id=>PETS.some(p=>p.id===id));if(pets.sel&&!pets.own.includes(pets.sel))pets.sel='';
 let pet={x:0,y:0,t:0};
 function petDef(){return pets.sel?PETS.find(p=>p.id===pets.sel):null;}
+function petFollow(tx,ty,face,minSp){const dx=tx-pet.x,dy=ty-pet.y,d=Math.hypot(dx,dy);let k=0.1;if(minSp&&d>0)k=Math.max(k,Math.min(1,minSp/d));pet.x+=dx*k;pet.y+=dy*k;pet.t++;pet.face=Math.abs(dx)>4?Math.sign(dx):face;return d;}
 {const wear=store.get('ptv-kostimi',{})||{};
  HEROES.forEach((c,i)=>{const w=wear[i]||{};c.cos={hat:owned.includes(w.hat)?w.hat:'',shield:!!w.shield&&owned.includes('stit'),cape:!!w.cape&&owned.includes('plast')};});}
 function saveWear(){const o={};HEROES.forEach((c,i)=>o[i]=c.cos);store.set('ptv-kostimi',o);}
@@ -608,7 +609,7 @@ function addMiniArena(L,def){
   const gx=at+N-2;for(let y=0;y<fy;y++)g[y][gx]=STONE;
   // malo dragog kamenja kao nagrada iza kapije
   for(let i=0;i<3;i++)L.coins.push({x:(at+N-1)*T+T/2+i*T,y:(fy-2)*T+T/2,got:false,k:'m'+i});
-  const hp=easy?2:knight?5:hard?4:3,k=def.mini;
+  const hp=easy?3:knight?6:hard?5:4,k=def.mini;
   L.mini={x:(at+13)*T,y:fy*T-52,w:40,h:52,vx:0,vy:0,hp,max:hp,face:-1,t:0,hitT:0,dead:false,deadT:0,active:false,
     x1:(at+1)*T,x2:gx*T,gx,gy0:0,gy1:fy-1,fy,lv:k,jumpCd:120,atkCd:60,wind:0,swing:0,
     name:k===1?tr('Goblin poglavica','Goblin Chief'):k===2?tr('Pećinski goblin','Cave Goblin'):tr('Ledeni goblin','Ice Goblin')};
@@ -629,16 +630,16 @@ function updateMini(){
   const h=hero;m.t++;
   if(!m.active){if(h.x>m.x1+T*2)m.active=true;else return;}
   if(m.hitT>0)m.hitT--;
-  const sp=easy?0.55:knight?1.35:hard?1.1:0.85,dx=(h.x+h.w/2)-(m.x+m.w/2),gy=m.fy*T-m.h;
+  const sp=(easy?0.55:knight?1.35:hard?1.1:0.85)*1.25,dx=(h.x+h.w/2)-(m.x+m.w/2),gy=m.fy*T-m.h;
   if(m.atkCd>0)m.atkCd--;
   if(m.wind>0){m.vx*=0.8;if(--m.wind===0){m.swing=14;sfx('swing');}}
   else if(m.swing>0){m.vx=0;m.swing--;
     const hb={x:m.face>0?m.x+m.w-8:m.x-46,y:m.y+6,w:54,h:m.h-6};
     if(ov(h,hb)&&h.inv<=0&&!(P().inv2>0)){hurt();if(state==='play')h.vx=m.face*6;}
-    if(m.swing===0)m.atkCd=easy?170:knight?75:hard?95:120;}
+    if(m.swing===0)m.atkCd=easy?136:knight?60:hard?76:96;}
   else if(m.hitT<35&&m.y>=gy-1){m.face=dx>0?1:-1;m.vx=Math.abs(dx)>20?m.face*sp:0;
     if(!m.atkCd&&Math.abs(dx)<66&&Math.abs((h.y+h.h)-(m.y+m.h))<40){m.wind=easy?40:30;m.vx=0;}
-    else if(!easy&&--m.jumpCd<=0){m.jumpCd=150+(m.t%60);m.vy=-9.5;m.vx=m.face*2.6;sfx('jump');}}
+    else if(!easy&&--m.jumpCd<=0){m.jumpCd=120+(m.t%48);m.vy=-9.5;m.vx=m.face*2.6;sfx('jump');}}
   m.x=Math.max(m.x1,Math.min(m.x2-m.w,m.x+m.vx));
   m.vy=Math.min(m.vy+GRAV*0.8,12);m.y+=m.vy;
   if(m.y>=gy){if(m.vy>6){puff(m.x+m.w/2,m.fy*T,10,'#d8d2c4');sfx('stomp');}m.y=gy;m.vy=0;}
@@ -876,7 +877,7 @@ function spawnHero(){
   hero={x:tx*T+5,y:gy-30,w:22,h:30,vx:0,vy:0,face:1,ground:true,ride:null,buf:0,coy:0,jumping:false,dist:0,phase:null,pt:0,hidden:false,cool:0,inv:0,atk:0,atkCool:0};
   if(pl&&pl.horse)setRide(true);
   if(pl&&pl.cp){lvl.enemies=lvl.enemies.filter(e=>{const ex=(e.bx!=null?e.bx:e.x)/T;return ex<pl.cp-4||ex>pl.cp+10;});hero.inv=90;}
-  cam=clampCam(hero.x-VW*0.35);flagY=2*T+6;pet.x=hero.x-20;pet.y=hero.y-24;
+  cam=clampCam(hero.x-VW*0.35);flagY=2*T+6;pet.x=hero.x-20;pet.y=hero.y-24;pet.inside=false;
 }
 function updateHero(){
   const h=hero;
@@ -925,7 +926,7 @@ function updateHero(){
     if(!it.got&&Math.abs(it.x-(h.x+h.w/2))<20&&Math.abs(it.y-(h.y+h.h/2))<24){it.got=true;const had=pl.weapon||0;if(had>=2)addScore(500);pl.weapon=Math.min(2,had+1);sfx(had===1?'super':'life');popText(it.x,it.y-10,had>=2?'+500':had===1?tr('Super praćka!','Super slingshot!'):tr('Praćka!','Slingshot!'),had===1?'#ffb3f0':'#ffe27a');if(had===1){for(let i=0;i<24;i++){const an=i/24*Math.PI*2;particles.push({type:'dot',x:h.x+h.w/2,y:h.y+h.h/2,vx:Math.cos(an)*4,vy:Math.sin(an)*4,life:35,max:35,col:i%2?'#ffd75e':'#ff7ad9',r:3});}}puff(it.x,it.y,10,'#ffe27a');}}
   for(const pw of lvl.pows){if(!pw.got&&Math.abs(pw.x-(h.x+h.w/2))<20&&Math.abs(pw.y-(h.y+h.h/2))<24){pw.got=true;givePow(pw);}}
   {const pd=petDef();if(pd&&!(pl.mag>0))for(const c of lvl.coins){if(c.got)continue;const dx=h.x+h.w/2-c.x,dy=h.y+h.h/2-c.y,d=Math.hypot(dx,dy);if(d<pd.r&&d>0){const s=Math.min(d,6)/d;c.x+=dx*s;c.y+=dy*s;}}}
-  {const tx=h.x+h.w/2-h.face*30,ty=h.y-22;pet.x+=(tx-pet.x)*0.1;pet.y+=(ty-pet.y)*0.1;pet.t++;pet.face=Math.abs(tx-pet.x)>4?Math.sign(tx-pet.x):h.face;}
+  petFollow(h.x+h.w/2-h.face*30,h.y-22,h.face);
   if(pl.mag>0)for(const c of lvl.coins){if(c.got)continue;const dx=h.x+h.w/2-c.x,dy=h.y+h.h/2-c.y,d=Math.hypot(dx,dy);if(d<190&&d>0){const s=Math.min(d,8)/d;c.x+=dx*s;c.y+=dy*s;}}
   if(h.cool>0)h.cool--;
   // udarac mačem
@@ -1154,7 +1155,10 @@ function updateWin(){
     h.vy=Math.min(h.vy+GRAV,13);h.y+=h.vy;h.ground=false;collideY(h,false);
     h.x+=2.2;h.dist+=2.2;h.face=1;
     if(h.x+h.w/2>=gx){h.x=gx-h.w/2;h.phase='in';h.pt=0;h.hidden=true;h.wait=Math.round(playMusic()*60)+30;puff(gx,11*T,10,'#ffe27a');}
+    if(petDef())petFollow(h.x+h.w/2-30,h.y-22,1);
   }else if(h.phase==='in'){
+    // ljubimac uleti u tvrđavu za vitezom
+    if(petDef()&&!pet.inside&&petFollow(gx,11*T-4,1,3.2)<5){pet.inside=true;puff(gx,11*T-4,6,'#ffe27a');}
     if(++h.pt>(h.wait||190))finishLevel();
   }
 }
@@ -2608,6 +2612,8 @@ function render(){
   for(const f of lvl.fire)drawFire(f);
   if(state==='title'){
     HEROES.forEach((c,i)=>drawHero(ctx,c,(3+i*2)*T,12*T-30-Math.abs(Math.sin(tick*0.06+i*1.4))*6,i%2?-1:1,0,false,false));
+  }else if(hero&&players&&hero.hidden&&state==='win'){
+    if(petDef()&&!pet.inside)drawPet(ctx,pets.sel,pet.x,pet.y+Math.sin(pet.t*0.08)*3,pet.t,pet.face||1,1.35);
   }else if(hero&&!hero.hidden&&players){
     if(petDef()&&state!=='dying')drawPet(ctx,pets.sel,pet.x,pet.y+Math.sin(pet.t*0.08)*3,pet.t,pet.face||1,1.35);
     const h=hero;const air=!h.ground&&state==='play';
