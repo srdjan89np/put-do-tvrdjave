@@ -45,7 +45,11 @@ android {
 
     buildTypes {
         release {
-            minifyEnabled false
+            // R8: izbacuje nekorišćen kôd i resurse iz biblioteka (AdMob, Nearby) i smanjuje aplikaciju.
+            // Fajl za odmaskiravanje (mapping) ide automatski u AAB za Google Play.
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             // Potpis samo ključem iz GitHub tajni (ANDROID_KEYSTORE_*). Bez njega APK ostaje nepotpisan.
             if (ks) signingConfig signingConfigs.release
         }

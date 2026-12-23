@@ -59,12 +59,14 @@ jobs:
           gradle assembleRelease bundleRelease --no-daemon
           cp app/build/outputs/apk/release/app-release.apk ../put-do-tvrdjave.apk
           cp app/build/outputs/bundle/release/app-release.aab ../put-do-tvrdjave.aab
+          cp app/build/outputs/mapping/release/mapping.txt ../mapping.txt || true
           echo "VERSION_NAME=$(grep versionName version.properties | cut -d= -f2)" >> "$GITHUB_ENV"
 
       - name: Sačuvaj gotove fajlove na grani "builds"
         run: |
           mkdir -p "$RUNNER_TEMP/out"
           cp put-do-tvrdjave.apk put-do-tvrdjave.aab "$RUNNER_TEMP/out/"
+          cp mapping.txt "$RUNNER_TEMP/out/" 2>/dev/null || true
           cd "$RUNNER_TEMP/out"
           git init -q -b builds
           git config user.name "github-actions[bot]"
