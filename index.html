@@ -251,6 +251,12 @@ const THEMES={
   mocvara:{sky:['#1d2b22','#4f6b4a'],top:'#5f8f3c',topD:'#3e6527',dirt:'#4a3d2c',dirtD:'#35291e',far:'#2b4330',near:'#1d3022',stone:'#6c7a5e',stoneHi:'#95a383',stoneLo:'#46523c',house:'#b9a26b',roof:'#7fbf4f'},
   ledpec:{sky:['#0e1b33','#244a73'],top:'#bfe4ff',topD:'#7fb3e0',dirt:'#2f4f7a',dirtD:'#223b5e',far:'#16304f',near:'#1f3f66',stone:'#7fa8d6',stoneHi:'#d4ecff',stoneLo:'#4d73a3',house:'#a9cff2',roof:'#7fe3ff'},
   vulkan:{sky:['#1a0806','#9a2e10'],top:'#5a4a44',topD:'#3a2e2a',dirt:'#3a2a24',dirtD:'#281c18',far:'#4a1a12',near:'#2a0e0a',stone:'#6e5a52',stoneHi:'#9a847a',stoneLo:'#463832',house:'#5a4a44',roof:'#ff7a2e'},
+  // palete za nivoe 16–20
+  prolece:{sky:['#9fd8ff','#fff0f6'],top:'#7cc44f',topD:'#579a35',dirt:'#9a7a5e',dirtD:'#b39478',far:'#b9b4e8',near:'#a6d98a',stone:'#a9a3b8',stoneHi:'#d2cde0',stoneLo:'#777189',house:'#fff1d6',roof:'#e85a8a',tree:'#f59bc4',castle:'#c9a8e0',fence:'#b07a4a'},
+  rudnik:{sky:['#1a120a','#3e2a16'],top:'#a8834a',topD:'#7a5a2c',dirt:'#4a3420',dirtD:'#352416',far:'#2a1c10',near:'#3a2816',stone:'#8a7350',stoneHi:'#c2a774',stoneLo:'#5a4630',house:'#c9a35a',roof:'#ffd23a',gems:['rgba(255,214,90,.45)','rgba(255,160,60,.35)']},
+  hram:{sky:['#ff8a5c','#ffe1a8'],top:'#e8b866',topD:'#c08a3c',dirt:'#d39a4e',dirtD:'#ad7536',far:'#e9a76c',near:'#dc9a52',stone:'#cfa46a',stoneHi:'#f0cf95',stoneLo:'#9c7040',house:'#f6deae',roof:'#3a9c8a'},
+  ukleta:{sky:['#120a24','#3a2a5a'],top:'#5a7a4a',topD:'#3a5430',dirt:'#3a2e3a',dirtD:'#2a2030',far:'#2a1f45',near:'#1a1430',stone:'#6a6482',stoneHi:'#948eae',stoneLo:'#443f5a',house:'#9a8ab8',roof:'#7fffb0',moon:'#d8ffe8'},
+  azdaja:{sky:['#07160f','#2f5a2a'],top:'#5f6a58',topD:'#40483c',dirt:'#323a2e',dirtD:'#242a20',far:'#173a22',near:'#0d2416',stone:'#6f7a66',stoneHi:'#9aa68f',stoneLo:'#4a5444',house:'#5f6a58',roof:'#9dff5a',sun:'rgba(170,255,120,.28)',ember:'120,255,140'},
   zmaj:{sky:['#1b0f33','#6a2a6e'],top:'#6f6a86',topD:'#4a465e',dirt:'#3f3a52',dirtD:'#2d2a3d',far:'#3a1f4f',near:'#1f1233',stone:'#7d7896',stoneHi:'#a6a2bf',stoneLo:'#4f4b66',house:'#5f5a78',roof:'#c07bff'}
 };
 
@@ -511,10 +517,85 @@ const LEVELS=[
   a.ground(117,145,12,STONE);a.stairs(120,4,1);a.saw(126,6,0,4,2.2);a.stairs(130,4,-1);a.en('kornj',136);a.en('jez',141);a.row(136,8,'KKK');
   a.lava(146,160);a.mover(146,10,2,0,-4,2.4);a.mover(150,6,2,0,4,2.4);a.mover(154,10,2,0,-4,2.4);a.row(158,9,'S');
   a.ground(161,199,12,STONE);a.en('buba',165);a.en('kornj',170);a.saw(174,7,0,4,2);
+}},
+// ---------- Treće poglavlje: put do Aždajine jazbine ----------
+{name:'Rascvetana dolina',en:'Blooming Valley',wp:[40,7],theme:'dan',pal:'prolece',w:232,cp:112,goal:226,make(a){
+  a.ground(0,16);a.deco('sign',3);a.deco('tree',7);a.row(10,8,'KBK');a.en('buba',14);
+  a.ground(20,40);a.row(17,9,'ooo');a.en('zaba',27);a.row(25,8,'oooo');a.stairs(32,3,1);a.stairs(35,3,-1);a.row(33,6,'ooo');a.deco('bush',39);
+  a.mover(41,10,3,4,0,2.6);
+  a.ground(49,72);a.en('buba',53);a.en('ptica',58,6);a.en('zaba',64);a.row(56,8,'KBKB');a.row(68,11,'^^');a.deco('tree',71);
+  a.row(74,9,'SS');a.row(74,8,'oo');
+  a.ground(77,104);a.en('zaba',82);a.row(87,11,'J');a.row(86,3,'oooo');a.en('kornj',94);a.row(99,11,'^^^');
+  a.ground(108,134);a.row(105,9,'ooo');a.fill(112,120,8,8,BRICK);a.row(113,11,'ooooooo');a.en('zaba',115);a.en('buba',119);a.en('ptica',126,5);a.deco('tree',131);
+  a.mover(135,10,2,3,0,2.4);
+  a.ground(141,166);a.en('zaba',146);a.en('jez',154);a.row(150,8,'KKK');a.row(160,11,'^^');
+  a.row(168,9,'S');a.row(171,8,'S');a.row(168,8,'o');a.row(171,7,'o');
+  a.ground(174,200);a.en('buba',178);a.en('zaba',186);a.row(181,8,'BKB');a.row(181,4,'ooo');a.en('ptica',192,6);
+  a.mover(201,10,2,2,0,2.2);
+  a.ground(206,231);a.en('zaba',210);a.en('kornj',215);a.stairs(220,5,1);
+}},
+{name:'Zlatni rudnik',en:'Gold Mine',wp:[30,7],theme:'pecina',pal:'rudnik',w:230,cp:110,goal:224,make(a){
+  a.fill(0,229,0,0,STONE);
+  a.ground(0,18);a.row(8,8,'KBK');a.en('buba',14);
+  a.lava(19,22);a.row(19,9,'oooo');
+  a.ground(23,44);a.en('pauk',28,1);a.row(26,8,'ooo');a.en('jez',34);a.row(38,11,'^^');a.row(37,8,'ooo');a.en('pauk',42,1);
+  a.lava(45,54);a.mover(45,10,3,5,0,3.2);
+  a.ground(55,80);a.en('buba',59);a.en('pauk',64,1);a.en('mis',70,5);a.row(66,8,'KBK');a.row(75,11,'^^');a.row(74,8,'oo');
+  a.lava(81,92);a.row(83,10,'S');a.row(86,9,'S');a.row(89,10,'S');a.row(83,9,'o');a.row(86,8,'o');a.row(89,9,'o');
+  a.ground(93,120);a.fill(97,107,8,8,STONE);a.row(98,11,'ooooooooo');a.en('jez',101);a.en('pauk',111,1);a.en('kornj',115);
+  a.lava(121,128);a.mover(121,10,3,4,0,2.8);
+  a.ground(129,156);a.en('buba',133);a.en('pauk',139,1);a.row(143,11,'J');a.row(142,3,'ooo');a.en('jez',149);a.row(152,11,'^^');
+  a.lava(157,170);a.mover(157,11,3,0,-4,2.4);a.mover(162,7,3,0,4,2.4);a.mover(167,10,2,1,0,2);
+  a.ground(171,198);a.en('pauk',176,1);a.en('buba',181);a.row(184,8,'KKK');a.saw(188,8,0,3,2.2);a.en('kornj',193);
+  a.lava(199,203);a.row(201,9,'S');
+  a.ground(204,229);a.en('pauk',209,1);a.en('buba',213);a.stairs(217,5,1);
+}},
+{name:'Pustinjski hram',mini:4,en:'Desert Temple',wp:[22,7],theme:'pustinja',pal:'hram',w:225,cp:105,goal:218,make(a){
+  a.ground(0,16);a.deco('sign',3);a.row(8,8,'KBK');a.en('oklop',13);
+  a.ground(20,42);a.row(17,9,'ooo');a.en('buba',26);a.stairs(29,4,1);a.row(29,5,'oooo');a.stairs(33,4,-1);a.en('zaba',39);
+  a.mover(43,10,3,4,0,2.6);
+  a.ground(51,76);a.en('oklop',56);a.saw(62,8,0,3,2.2);a.row(66,8,'BKB');a.row(66,4,'ooo');a.en('ptica',70,6);a.row(73,11,'^^');
+  a.row(78,9,'SS');a.row(78,8,'oo');
+  a.ground(81,108);a.en('jez',85);a.fill(90,98,8,8,STONE);a.row(91,11,'ooooooo');a.en('oklop',95);a.row(103,11,'J');a.row(102,3,'ooo');
+  a.mover(109,10,3,0,-4,2.5);a.mover(114,6,3,0,4,2.5);
+  a.ground(118,145);a.en('buba',122);a.en('zaba',128);a.row(126,8,'KBKBK');a.en('oklop',136);a.row(140,11,'^^');
+  a.row(147,9,'S');a.row(150,8,'S');a.row(147,8,'o');a.row(150,7,'o');
+  a.ground(153,190);a.en('oklop',158);a.saw(166,8,0,3,2);a.en('zaba',172);a.row(175,8,'oooo');a.en('ptica',180,6);a.row(185,11,'^^');
+  a.mover(191,10,2,2,0,2.2);
+  a.ground(196,224);a.en('oklop',200);a.en('jez',205);a.stairs(211,5,1);
+}},
+{name:'Ukleta šuma',en:'Haunted Forest',wp:[33,7],theme:'noc',pal:'ukleta',w:232,cp:112,goal:226,make(a){
+  a.ground(0,15);a.en('buba',11);a.row(7,8,'KBK');
+  a.mover(16,11,2,0,0,1);a.row(16,10,'oo');
+  a.ground(20,42);a.en('zaba',25);a.en('mis',31,5);a.row(29,8,'oooo');a.en('oklop',37);a.row(40,11,'^^');
+  a.mover(43,10,2,3,0,2.4);
+  a.ground(49,70);a.en('pauk',53,2);a.en('buba',58);a.row(56,8,'BKKB');a.row(57,4,'oo');a.en('ptica',63,6);a.en('zaba',67);
+  a.row(72,9,'S');a.row(75,8,'S');a.row(72,8,'o');a.row(75,7,'o');
+  a.ground(78,104);a.en('oklop',83);a.en('pauk',89,2);a.row(92,8,'KBK');a.en('kornj',97);a.row(101,11,'^^');
+  a.mover(105,10,3,0,-4,2.5);a.mover(110,6,3,0,4,2.5);
+  a.ground(114,140);a.en('mis',119,5);a.en('jez',123);a.row(127,11,'J');a.row(126,3,'ooooo');a.en('zaba',132);a.en('pauk',137,2);
+  a.row(142,9,'SS');a.row(142,8,'oo');
+  a.ground(145,172);a.en('oklop',150);a.en('ptica',156,6);a.en('buba',160);a.row(154,8,'KBKBK');a.saw(166,8,0,3,2.2);
+  a.mover(173,10,2,2,0,2.2);
+  a.ground(178,204);a.en('zaba',182);a.en('pauk',187,2);a.row(190,8,'ooo');a.en('oklop',194);a.row(199,11,'^^');
+  a.row(206,9,'S');
+  a.ground(209,231);a.en('jez',213);a.stairs(219,5,1);
+}},
+{name:'Aždajina jazbina',en:'Hydra\'s Lair',boss:4,wp:[52,7],theme:'tvrdjava',pal:'azdaja',w:205,cp:100,goal:197,make(a){
+  a.ground(0,14,12,STONE);a.lava(15,18);a.row(15,9,'oooo');
+  a.ground(19,40,12,STONE);a.saw(24,8,0,3,2);a.en('oklop',29);a.saw(33,8,0,3,2,0.5);a.en('zaba',38);
+  a.lava(41,52);a.mover(41,10,3,5,0,2.6);a.row(48,9,'S');
+  a.ground(53,78,12,STONE);a.en('jez',57);a.row(60,8,'KBK');a.en('pauk',63,2);a.en('ptica',66,6);a.en('oklop',70);a.row(75,11,'^^');
+  a.lava(79,83);a.row(80,9,'ooo');
+  a.ground(84,106,12,STONE);a.fill(87,100,9,9,STONE);a.saw(88,10,11,0,3.2);a.row(88,11,'oooooooooooo');a.en('zaba',103);
+  a.lava(107,120);a.row(109,10,'S');a.row(112,8,'S');a.row(115,10,'S');a.row(118,8,'S');a.en('ptica',113,4);
+  a.ground(121,149,12,STONE);a.stairs(124,4,1);a.saw(130,6,0,4,2.2);a.stairs(134,4,-1);a.en('oklop',140);a.row(140,8,'KKK');a.en('pauk',145,2);
+  a.lava(150,164);a.mover(150,10,2,0,-4,2.4);a.mover(154,6,2,0,4,2.4);a.mover(158,10,2,0,-4,2.4);a.row(162,9,'S');
+  a.ground(165,204,12,STONE);a.en('oklop',169);a.en('zaba',174);a.saw(178,7,0,4,2);
 }}
 ];
 
-const EXT={'Zelena livada':144,'Kristalna pećina':141,'Iznad oblaka':146,'Peščane dine':147,'Ledena planina':135,'Vatrena tvrđava':158,'Noćna šuma':155,'Duboka pećina':157,'Oluja u oblacima':154,'Kraljeva tvrđava':161,'Jesenja šuma':137,'Maglovita močvara':135,'Vulkan':133,'Zmajev zamak':117};
+const EXT={'Zelena livada':144,'Kristalna pećina':141,'Iznad oblaka':146,'Peščane dine':147,'Ledena planina':135,'Vatrena tvrđava':158,'Noćna šuma':155,'Duboka pećina':157,'Oluja u oblacima':154,'Kraljeva tvrđava':161,'Jesenja šuma':137,'Maglovita močvara':135,'Vulkan':133,'Zmajev zamak':117,'Aždajina jazbina':121};
 function extraSection(a,x,theme,lv){
   const fort=theme==='tvrdjava',cave=theme==='pecina',sky=theme==='nebo';
   const mat=fort?STONE:TOP,step=sky?'C':'S',hot=fort||cave;
@@ -533,10 +614,14 @@ function extraSection(a,x,theme,lv){
 }
 const POWS=['magnet','nevid','dupli'],POWCOL={magnet:'#ff6b6b',nevid:'#9fd3ff',dupli:'#ffe27a'};
 function mkEnemy(type,tx,ty){
-  const d={buba:[24,20,-0.9],jez:[26,20,-0.6],ptica:[26,18,0],mis:[26,16,0],kornj:[28,19,-0.45]}[type];
+  const d={buba:[24,20,-0.9],jez:[26,20,-0.6],ptica:[26,18,0],mis:[26,16,0],kornj:[28,19,-0.45],zaba:[24,18,0],pauk:[24,18,0],oklop:[24,22,-0.75]}[type];
   const e={type,w:d[0],h:d[1],vx:d[2],vy:0,x:tx*T+(T-d[0])/2,y:(ty+1)*T-d[1],active:false,dead:false,deadT:0,t:0,face:-1,ground:false};
   if(type==='ptica'){e.bx=e.x;e.by=ty*T+6;e.amp=T*2.5;e.y=e.by;}
   if(type==='mis'){e.bx=e.x;e.by=ty*T+4;e.amp=T*2;e.dip=T*3;e.y=e.by;}
+  // pauk visi na niti i spušta se do zemlje; žaba skače; oklopni goblin prvo izgubi oklop
+  if(type==='pauk'){e.bx=e.x;e.by=ty*T;e.dip=11*T-6-e.by;e.y=e.by;e.t=(tx*37)%120;}
+  if(type==='zaba'){e.jt=(tx*13)%60;}
+  if(type==='oklop')e.arm=1;
   return e;
 }
 function build(def){
@@ -578,7 +663,7 @@ function build(def){
     const X1=x1*T,X2=(x2+1)*T,inA=x=>x>=X1-T&&x<X2;
     L.enemies=L.enemies.filter(e=>!inA(e.bx!=null?e.bx:e.x));L.coins=L.coins.filter(c=>!inA(c.x));L.items=L.items.filter(c=>!inA(c.x));
     L.saws=L.saws.filter(s=>!inA(s.bx));L.movers=L.movers.filter(m=>!(m.bx+m.w>X1-T&&m.bx<X2));
-    L.boss={x:X2-T*5,y:12*T-64,w:76,h:64,vx:0,vy:0,hp:def.boss===3?3:2,max:def.boss===3?3:2,face:-1,t:0,hitT:0,fireT:0,dead:false,deadT:0,active:false,lv:def.boss,x1:X1,x2:X2-T,wall:X2-2};
+    L.boss={x:X2-T*5,y:12*T-64,w:76,h:64,vx:0,vy:0,hp:def.boss===4?4:def.boss===3?3:2,max:def.boss===4?4:def.boss===3?3:2,face:-1,t:0,hitT:0,fireT:0,dead:false,deadT:0,active:false,lv:def.boss,x1:X1,x2:X2-T,wall:X2-2};
   }
   // novi pokloni: magnet, nevidljivost i dupli skok — drugačija kombinacija u svakom nivou
   {const li=Math.max(0,LEVELS.indexOf(def)),cs=L.coins.slice().sort((a,b)=>a.x-b.x);
@@ -609,10 +694,10 @@ function addMiniArena(L,def){
   const gx=at+N-2;for(let y=0;y<fy;y++)g[y][gx]=STONE;
   // malo dragog kamenja kao nagrada iza kapije
   for(let i=0;i<3;i++)L.coins.push({x:(at+N-1)*T+T/2+i*T,y:(fy-2)*T+T/2,got:false,k:'m'+i});
-  const hp=easy?3:knight?6:hard?5:4,k=def.mini;
+  const k=def.mini,hp=(easy?3:knight?6:hard?5:4)+(k>=4&&!easy?1:0);
   L.mini={x:(at+13)*T,y:fy*T-52,w:40,h:52,vx:0,vy:0,hp,max:hp,face:-1,t:0,hitT:0,dead:false,deadT:0,active:false,
     x1:(at+1)*T,x2:gx*T,gx,gy0:0,gy1:fy-1,fy,lv:k,jumpCd:120,atkCd:60,wind:0,swing:0,
-    name:k===1?tr('Goblin poglavica','Goblin Chief'):k===2?tr('Pećinski goblin','Cave Goblin'):tr('Ledeni goblin','Ice Goblin')};
+    name:k===1?tr('Goblin poglavica','Goblin Chief'):k===2?tr('Pećinski goblin','Cave Goblin'):k===3?tr('Ledeni goblin','Ice Goblin'):tr('Čuvar hrama','Temple Guard')};
   L.arena=[at,at+N];
 }
 function hitMini(){
@@ -698,7 +783,7 @@ function drawMini(m){
   if(m.hitT>0&&tick%6<3)ctx.globalAlpha*=0.45;
   const S=2.3;ctx.scale(S,S);
   // senka i telo velikog goblina (isti crtež kao mali goblin, uvećan)
-  const tint={1:null,2:'#8aa0a8',3:'#9fd6f0'}[m.lv];
+  const tint={1:null,2:'#8aa0a8',3:'#9fd6f0',4:'#c8a05a'}[m.lv];
   const club=m.wind>0?-1.3-Math.sin(m.t*0.6)*0.1:m.swing>0?-1.3+(14-m.swing)/14*3:null;
   drawEnemy({type:'buba',x:-12,y:-20,h:20,w:24,face:m.face,t:m.t*(Math.abs(m.vx)>0.2?1:0.3),dead:false,tint,club});
   if(m.swing>0&&m.swing<12){ctx.save();if(m.face<0)ctx.scale(-1,1);ctx.strokeStyle='rgba(255,255,255,'+(m.swing/14)+')';ctx.lineWidth=2;ctx.beginPath();ctx.arc(8,-10,17,-1.1,1.2);ctx.stroke();ctx.restore();}
@@ -709,6 +794,7 @@ function drawMini(m){
   ctx.fillStyle='#f3efe2';ctx.beginPath();ctx.moveTo(-8,-27);ctx.quadraticCurveTo(-15,-30,-14,-37);ctx.quadraticCurveTo(-11,-31,-6,-29);ctx.fill();
   ctx.beginPath();ctx.moveTo(8,-27);ctx.quadraticCurveTo(15,-30,14,-37);ctx.quadraticCurveTo(11,-31,6,-29);ctx.fill();
   if(m.lv===1){ctx.fillStyle='#ffd75e';ctx.beginPath();ctx.moveTo(-4,-31);ctx.lineTo(-4,-35);ctx.lineTo(-2,-33);ctx.lineTo(0,-36);ctx.lineTo(2,-33);ctx.lineTo(4,-35);ctx.lineTo(4,-31);ctx.fill();}
+  if(m.lv===4){ctx.fillStyle='#ffd75e';ctx.fillRect(-9,-25,18,2.5);ctx.fillStyle='#3a9c8a';circ(ctx,0,-24,1.8);ctx.fillStyle='#d0413f';ctx.beginPath();ctx.moveTo(0,-31);ctx.quadraticCurveTo(-3,-41,-10,-42);ctx.quadraticCurveTo(-5,-37,-3,-30);ctx.fill();}
   if(m.lv===3){ctx.fillStyle='#e8f8ff';for(const ix of [-6,-2,2,6]){ctx.beginPath();ctx.moveTo(ix-1.5,-31);ctx.lineTo(ix,-35);ctx.lineTo(ix+1.5,-31);ctx.fill();}}
   ctx.restore();ctx.restore();
   // životi iznad glave
@@ -733,7 +819,7 @@ function placeSecret(L){
   const W=6,GROUND=[TOP,STONE,DIRT,CLOUD],g=L.g;
   const hi=L.goal-(L.boss?20:8)-W,lo=10;
   const busy=(x1,x2)=>{const X1=x1*T,X2=(x2+1)*T,inR=x=>x>=X1&&x<X2;
-    return L.items.some(c=>inR(c.x))||L.pows.some(c=>inR(c.x))||L.enemies.some(e=>(e.type==='ptica'||e.type==='mis')&&inR(e.bx))||
+    return L.items.some(c=>inR(c.x))||L.pows.some(c=>inR(c.x))||L.enemies.some(e=>(e.type==='ptica'||e.type==='mis'||e.type==='pauk')&&inR(e.bx))||
       L.movers.some(m=>Math.max(m.by,m.by+m.ay)>5*T&&Math.min(m.bx,m.bx+m.ax)<X2&&Math.max(m.bx,m.bx+m.ax)+m.w>X1)||L.saws.some(m=>Math.max(m.by,m.by+m.ay)>5*T&&Math.min(m.bx,m.bx+m.ax)-20<X2&&Math.max(m.bx,m.bx+m.ax)+20>X1);};
   const ok=c=>{if(L.cp!=null&&L.cp>=c-6&&L.cp<=c+W+4)return false;if(L.arena&&c+W>=L.arena[0]-3&&c<=L.arena[1]+2)return false;
     for(let x=c-3;x<c+W;x++){if(!GROUND.includes(g[12][x]))return false;const y0=x>=c-2?6:9;for(let y=y0;y<12;y++)if(g[y][x]!==AIR)return false;}
@@ -844,7 +930,7 @@ function bump(cx,cy){
   else sfx('bump');
   if(t===CRATE||t===BRICK||t===USED){
     lvl.bumps.push({cx,cy,t:10});
-    for(const e of lvl.enemies){if(e.dead||e.type==='ptica'||e.type==='mis')continue;
+    for(const e of lvl.enemies){if(e.dead||e.type==='ptica'||e.type==='mis'||e.type==='pauk')continue;
       if(Math.abs(e.y+e.h-cy*T)<5&&e.x+e.w>cx*T&&e.x<cx*T+T){killEnemy(e,false);}}
   }
 }
@@ -862,6 +948,11 @@ function killEnemy(e,stomp){
   if(e.type==='kornj'){
     if(e.hitCd>0)return;e.hitCd=28;
     if(!easy&&!(e.hide>0)){e.hide=190;sfx('stomp');puff(e.x+e.w/2,e.y+e.h/2,6,'#e8d9a8');popText(e.x+e.w/2,e.y-4,tr('Još jednom!','Once more!'),'#e8d9a8');return;}
+    e.dead=true;e.deadT=0;if(players)P().kills=(P().kills||0)+1;addScore(150);popText(e.x+e.w/2,e.y,'+150');puff(e.x+e.w/2,e.y+e.h/2,10,'#ffffff');sfx('stomp');return;
+  }
+  if(e.type==='oklop'){
+    if(e.hitCd>0)return;
+    if(e.arm>0&&!easy){e.arm=0;e.hitCd=24;e.vx=(e.vx||-0.75)*1.45;sfx('bump');puff(e.x+e.w/2,e.y+6,10,'#c9ced8');popText(e.x+e.w/2,e.y-6,tr('Oklop je pao!','Armor off!'),'#e9ecf2');return;}
     e.dead=true;e.deadT=0;if(players)P().kills=(P().kills||0)+1;addScore(150);popText(e.x+e.w/2,e.y,'+150');puff(e.x+e.w/2,e.y+e.h/2,10,'#ffffff');sfx('stomp');return;
   }
   e.dead=true;e.deadT=0;e.squish=stomp&&e.type==='buba';if(players)P().kills=(P().kills||0)+1;
@@ -995,6 +1086,19 @@ function updateEnemies(){
       const px=e.x;e.x=e.bx+Math.sin(e.t*0.02)*e.amp;e.y=e.by+Math.sin(e.t*0.07)*10;e.face=e.x>px?1:-1;
     }else if(e.type==='mis'){// šišmiš: leti levo-desno i obrušava se
       const px=e.x;e.x=e.bx+Math.sin(e.t*0.022)*e.amp;e.y=e.by+Math.abs(Math.sin(e.t*0.045))*e.dip;e.face=e.x>px?1:-1;
+    }else if(e.type==='pauk'){// pauk: čeka gore, pa se brzo spusti i polako se penje
+      const ph=(e.t%240)/240,k=ph<0.35?0:ph<0.5?(ph-0.35)/0.15:ph<0.68?1:1-(ph-0.68)/0.32;
+      e.y=e.by+e.dip*(k<1?k*k*(3-2*k):1);e.face=(h.x+h.w/2)>(e.x+e.w/2)?1:-1;
+    }else if(e.type==='zaba'){// žaba: sedi pa skoči prema vitezu, ne skače u provaliju
+      e.vy=Math.min(e.vy+GRAV,12);
+      if(e.ground){e.vx=0;e.jt+=e.spd||1;const dh=(h.x+h.w/2)-(e.x+e.w/2);if(Math.abs(dh)<T*9)e.face=dh>0?1:-1;
+        if(e.jt>=95){e.jt=0;
+          const safe=f=>{const cx=Math.floor((e.x+e.w/2+f*T*2.6)/T),cy=Math.floor((e.y+e.h)/T);for(let y=cy;y<=cy+2;y++){const t=tileAt(cx,y);if(t===LAVA||t===SPIKE)return false;if(solid(cx,y))return true;}return false;};
+          if(!safe(e.face))e.face=-e.face;
+          if(safe(e.face)){e.vy=-8.4;e.vx=e.face*2.3*Math.min(1.3,e.spd||1);}}}
+      e.x+=e.vx;if(collideX(e))e.vx=-e.vx;
+      e.y+=e.vy;e.ground=false;collideY(e,false);
+      if(e.y>H+60){e.gone=true;continue;}
     }else{
       if(e.hitCd>0)e.hitCd--;if(e.hide>0)e.hide--;
       e.vy=Math.min(e.vy+GRAV,12);e.x+=e.hide>0?0:e.vx;
@@ -1026,7 +1130,7 @@ function hitBoss(){
   const b=lvl.boss;if(!b||b.dead||!b.active||b.hitT>0)return;
   b.hp--;b.hitT=50;sfx('roar');puff(b.x+b.w/2,b.y+b.h/3,14,'#ffd23a');addScore(200);popText(b.x+b.w/2,b.y-34,'+200');
   if(b.hp<=0){b.dead=true;b.deadT=0;addScore(1000);lvl.fire=[];sfx('win');
-    popText(b.x+b.w/2,b.y-56,tr('Zmaj je pobeđen! +1000','Dragon defeated! +1000'),'#ffe27a');
+    popText(b.x+b.w/2,b.y-56,b.lv===4?tr('Aždaja je pobeđena! +1000','Hydra defeated! +1000'):tr('Zmaj je pobeđen! +1000','Dragon defeated! +1000'),'#ffe27a');
     for(let i=0;i<40;i++){const an=i/40*Math.PI*2;particles.push({type:'dot',x:b.x+b.w/2,y:b.y+b.h/2,vx:Math.cos(an)*5,vy:Math.sin(an)*5,life:45,max:45,col:i%3?'#ffd75e':'#d0413f',r:3.5});}}
 }
 function updateBoss(){
@@ -1036,17 +1140,17 @@ function updateBoss(){
   if(!b.active){if(h.x+h.w>b.x1-T*3)b.active=true;else return;}
   if(b.hitT>0)b.hitT--;
   if(b.fireT>0)b.fireT--;
-  const sp=(easy?0.45:knight?1.4:hard?1.15:0.85)*(b.lv===3?1.2:b.lv===2?1.08:0.8),dx=(h.x+h.w/2)-(b.x+b.w/2);
+  const sp=(easy?0.45:knight?1.4:hard?1.15:0.85)*(b.lv>=3?1.2:b.lv===2?1.08:0.8),dx=(h.x+h.w/2)-(b.x+b.w/2);
   if(b.hitT>32)b.vx=-Math.sign(dx||1)*3.2;
   else if(b.fireT>0)b.vx*=0.85;
   else{b.face=dx>0?1:-1;b.vx=Math.abs(dx)>40?b.face*sp:0;}
   b.x=Math.max(b.x1,Math.min(b.x2-b.w,b.x+b.vx));
   b.vy=Math.min(b.vy+GRAV*0.8,12);b.y+=b.vy;const gy=12*T-b.h;
-  if(b.y>=gy){b.y=gy;b.vy=0;if(!easy&&b.t%200===120)b.vy=-8.5;}
-  const every=easy?210:(b.lv===3?119:b.lv===2?131:175)*(knight?0.55:hard?0.7:1)|0;
+  if(b.y>=gy){b.y=gy;b.vy=0;if(!easy&&b.t%(b.lv===4?160:200)===120)b.vy=-8.5;}
+  const every=easy?210:(b.lv===4?112:b.lv===3?119:b.lv===2?131:175)*(knight?0.55:hard?0.7:1)|0;
   // zmaj ne baca novu vatru dok su stare još u vazduhu (najviše 2, a na viteškoj težini 3)
   if((b.cd=(b.cd||0)+1)>=every&&!lvl.fire.length){b.cd=0;b.fireT=36;const n=easy?1:knight?3:2;
-    for(let k=0;k<n;k++)lvl.fire.push({x:b.x+b.w/2+b.face*44,y:b.y+12,vx:b.face*(easy?2.8:3.8)*(1-k*0.22),vy:-1.8-k*1.6,life:170});sfx('fire');}
+    for(let k=0;k<n;k++)lvl.fire.push({x:b.x+b.w/2+b.face*44,y:b.y+12-(b.lv===4?((k+b.t)%3)*10:0),vx:b.face*(easy?2.8:3.8)*(1-k*0.22),vy:-1.8-k*1.6,life:170});sfx('fire');}
   if(ov(h,b,6)&&!(P().inv2>0)){
     if(h.vy>0&&h.y+h.h-b.y<18+h.vy){hitBoss();h.vy=K.j?-12:-9;h.jumping=K.j;}
     else if(h.inv<=0){hurt();if(state==='play')h.vx=-b.face*5;}
@@ -1193,6 +1297,7 @@ function finishLevel(){
   pl.level++;pl.cp=null;
   if(LEVELS[pl.level-1].boss===1&&pl.level<LEVELS.length){addScore(500);return startEnding(()=>prepareTurn(cur,'level',prev),'princess');}
   if(LEVELS[pl.level-1].boss===2&&pl.level<LEVELS.length){addScore(2000);return startEnding(()=>prepareTurn(cur,'chapter',prev),'final');}
+  if(LEVELS[pl.level-1].boss===3&&pl.level<LEVELS.length){addScore(1000);return prepareTurn(cur,'chapter3',prev);}
   if(pl.level>=LEVELS.length){
     pl.done=true;addScore(2000);
     return startEnding(()=>{const n=pick();if(n<0)return gameOver();prepareTurn(n,'done',prev);},'crown');
@@ -1224,8 +1329,8 @@ function updateEnding(){
   if(K.jp){K.jp=false;if(endT>40&&endT<640)endT=640;}
   if(endT>=720&&!endCard){endCard=true;
     const legend=P().level>=LEVELS.length;
-    if(legend)showCard({kick:tr('Zmajev zamak','Dragon Castle'),title:tr(gw(c,'Legendarni vitez!','Legendarna vitežica!'),'A legendary knight!'),color:c.jacket,heroes:[c],stars:P().lastStars,
-      info:tr(gw(c,'Pobedio','Pobedila')+' si Zmajevicu i '+gw(c,'vratio','vratila')+' kraljevu krunu. Kralj i kraljica te proglašavaju '+gw(c,'legendarnim vitezom','legendarnom vitežicom')+'! +2000 poena','You beat the Dragon Queen and brought back the King\'s crown. The King and Queen name you a legendary knight! +2000 points'),btn:tr('Dalje','Next'),go:()=>{hideCard();endAfter();}});
+    if(legend)showCard({kick:tr('Aždajina jazbina','Hydra\'s Lair'),title:tr(gw(c,'Legendarni vitez!','Legendarna vitežica!'),'A legendary knight!'),color:c.jacket,heroes:[c],stars:P().lastStars,
+      info:tr(gw(c,'Pobedio','Pobedila')+' si Troglavu aždaju i '+gw(c,'vratio','vratila')+' kraljevu krunu. Kralj i kraljica te proglašavaju '+gw(c,'legendarnim vitezom','legendarnom vitežicom')+'! +2000 poena','You beat the three-headed Hydra and brought back the King\'s crown. The King and Queen name you a legendary knight! +2000 points'),btn:tr('Dalje','Next'),go:()=>{hideCard();endAfter();}});
     else showCard({kick:tr('Kraljeva tvrđava',"King's Castle"),title:tr(gw(c,'Pravi vitez!','Prava vitežica!'),'A true knight!'),color:c.jacket,heroes:[c],stars:P().lastStars,
       info:tr('Princ je proglasio '+(c.acc||c.name)+' '+gw(c,'vitezom','vitežicom')+', a kralj i kraljica su vas dočekali u tvrđavi. +2000 poena','The prince knighted '+c.name+', and the King and Queen welcomed you in the castle. +2000 points'),btn:tr('Dalje','Next'),go:()=>{hideCard();endAfter();}});}
 }
@@ -1236,9 +1341,9 @@ function prepareTurn(i,reason,prev){
   }
   cur=i;const pl=P();
   lvl=build(LEVELS[pl.level]);particles=[];spawnHero();state='card';pl.mag=0;pl.inv2=0;
-  if(easy){for(const e of lvl.enemies){e.vx*=0.6;e.spd=0.6;}for(const s of lvl.saws)s.per*=1.5;}
-  if(hard){for(const e of lvl.enemies){e.vx*=1.35;e.spd=1.35;}for(const s of lvl.saws)s.per*=0.75;if(lvl.boss){lvl.boss.hp=lvl.boss.max=lvl.boss.lv===3?5:4;}}
-  if(knight){for(const e of lvl.enemies){e.vx*=1.2;e.spd=1.62;}for(const s of lvl.saws)s.per*=0.8;if(lvl.boss){lvl.boss.hp=lvl.boss.max=6;}lvl.cp=null;pl.cp=null;}
+  if(easy){for(const e of lvl.enemies){e.vx*=0.6;e.spd=0.6;}for(const s of lvl.saws)s.per*=1.5;if(lvl.boss&&lvl.boss.lv===4)lvl.boss.hp=lvl.boss.max=3;}
+  if(hard){for(const e of lvl.enemies){e.vx*=1.35;e.spd=1.35;}for(const s of lvl.saws)s.per*=0.75;if(lvl.boss){lvl.boss.hp=lvl.boss.max=lvl.boss.lv===4?6:lvl.boss.lv===3?5:4;}}
+  if(knight){for(const e of lvl.enemies){e.vx*=1.2;e.spd=1.62;}for(const s of lvl.saws)s.per*=0.8;if(lvl.boss){lvl.boss.hp=lvl.boss.max=lvl.boss.lv===4?7:6;}lvl.cp=null;pl.cp=null;}
   const pn=prev!=null?players[prev].c.name:'',nm=pl.c.name;
   const solo=players.length===1;
   let kick='',title=tr('Na redu: ','Your turn: ')+nm;
@@ -1252,11 +1357,12 @@ function prepareTurn(i,reason,prev){
   if(reason==='level'){kick=tr('Nivo pređen!','Level complete!')+(pl.lastBonus?' · +'+pl.lastBonus+' ◆':'');title=tr('Bravo, '+pl.c.voc+'!','Well done, '+nm+'!');}
   if(reason==='done')kick=tr(pn+' je '+gw(pc,'prešao','prešla')+' sve nivoe!',pn+' finished all levels!');
   if(reason==='chapter'){kick=tr('Novo poglavlje!','A new chapter!');title=tr('Zmajevica je odnela kraljevu krunu!','The Dragon Queen took the King\'s crown!');}
+  if(reason==='chapter3'){kick=tr('Zmajevica je pobeđena! · +'+pl.lastBonus+' ◆','The Dragon Queen is beaten! · +'+pl.lastBonus+' ◆');title=tr('Troglava aždaja je ugrabila krunu!','The three-headed Hydra grabbed the crown!');}
   const LV=LEVELS[pl.level];
   if(daily){kick=tr('Dnevni izazov','Daily challenge');title=dailyText(daily);}
-  showCard({kick,title,color:pl.c.jacket,heroes:[pl.c],stars:reason==='level'?pl.lastStars:0,
-    info:tr(`Nivo ${pl.level+1} od ${LEVELS.length}: ${LV.name}`,`Level ${pl.level+1} of ${LEVELS.length}: ${LV.en}`)+(LV.theme==='zima'||LV.ice?tr(' (pazi, led je klizav!)',' (careful, the ice is slippery!)'):'')+(LV.boss?tr(' Na kraju te čeka veliki zmaj!',' A big dragon waits at the end!'):''),
-    hint:(reason==='chapter'?tr('Prođi još 5 nivoa do Zmajevog zamka i vrati krunu. ','Cross 5 more levels to the Dragon Castle and bring back the crown. '):'')+'♥ '+pl.lives+(pl.lives===1?tr(' život',' life'):tr(' života',' lives'))+(easy?tr(' · lako · štit',' · easy · shield'):knight?tr(' · viteški · bez kontrolne tačke',' · knightly · no checkpoint'):hard?tr(' · teško',' · hard'):'')+(pl.cp?tr(' · krećeš od kontrolne tačke',' · starting from the checkpoint'):'')+(!solo&&reason==='start'?tr(' · redosled: ',' · order: ')+players.map(p=>p.c.name).join(' → '):''),
+  showCard({kick,title,color:pl.c.jacket,heroes:[pl.c],stars:reason==='level'||reason==='chapter3'?pl.lastStars:0,
+    info:tr(`Nivo ${pl.level+1} od ${LEVELS.length}: ${LV.name}`,`Level ${pl.level+1} of ${LEVELS.length}: ${LV.en}`)+(LV.theme==='zima'||LV.ice?tr(' (pazi, led je klizav!)',' (careful, the ice is slippery!)'):'')+(LV.boss===4?tr(' Na kraju te čeka Troglava aždaja!',' The three-headed Hydra waits at the end!'):LV.boss?tr(' Na kraju te čeka veliki zmaj!',' A big dragon waits at the end!'):''),
+    hint:(reason==='chapter'?tr('Prođi još 5 nivoa do Zmajevog zamka i vrati krunu. ','Cross 5 more levels to the Dragon Castle and bring back the crown. '):reason==='chapter3'?tr('Prođi još 5 nivoa do Aždajine jazbine i vrati krunu kralju. ','Cross 5 more levels to the Hydra\'s Lair and bring the crown back to the King. '):'')+'♥ '+pl.lives+(pl.lives===1?tr(' život',' life'):tr(' života',' lives'))+(easy?tr(' · lako · štit',' · easy · shield'):knight?tr(' · viteški · bez kontrolne tačke',' · knightly · no checkpoint'):hard?tr(' · teško',' · hard'):'')+(pl.cp?tr(' · krećeš od kontrolne tačke',' · starting from the checkpoint'):'')+(!solo&&reason==='start'?tr(' · redosled: ',' · order: ')+players.map(p=>p.c.name).join(' → '):''),
     btn:tr('Kreni!','Go!'),go:()=>{hideCard();state='play';}});
   saveGame();
 }
@@ -2176,13 +2282,20 @@ function drawBg(th){
     for(let i=0;i<14;i++){const span=VW+120;const x=wrap(i*83-cam*0.35,span)-60;const y=312-18*Math.sin((x+cam*0.35)*0.012);const hh=40+hash(i,7)*24;
       ctx.fillStyle=th.tree||'#5f8f4e';ctx.beginPath();ctx.moveTo(x,y-hh);ctx.lineTo(x-14,y);ctx.lineTo(x+14,y);ctx.fill();ctx.fillStyle='#6b4a2a';ctx.fillRect(x-2,y,4,8);}
     ctx.fillStyle=th.fence||'#a8733a';const fo=wrap(cam*0.7,48);for(let x=-fo;x<VW+48;x+=48)ctx.fillRect(x,346,6,40);ctx.fillRect(0,354,VW,5);ctx.fillRect(0,368,VW,5);
+    if(lvl.pal==='prolece'){ctx.fillStyle='rgba(255,170,205,.85)';// latice koje padaju
+      for(let i=0;i<28;i++){const x=wrap(i*61+Math.sin(tick*0.02+i)*30-cam*0.6,VW),y=wrap(i*89+tick*(0.4+hash(i,4)*0.5),H);ctx.save();ctx.translate(x,y);ctx.rotate(tick*0.03+i);ell(ctx,0,0,3.2,1.8);ctx.restore();}}
   }else if(lvl.theme==='pecina'){
     for(let i=0;i<26;i++){const span=VW+200;const x=wrap(i*97-cam*0.18,span)-100;const y=60+(i*53)%260;const s=3+(i%4);
-      ctx.fillStyle=i%3?'rgba(127,227,255,.35)':'rgba(255,140,230,.35)';ctx.beginPath();ctx.moveTo(x,y-s*2);ctx.lineTo(x+s,y);ctx.lineTo(x,y+s*2);ctx.lineTo(x-s,y);ctx.fill();}
+      ctx.fillStyle=th.gems?th.gems[i%3?0:1]:i%3?'rgba(127,227,255,.35)':'rgba(255,140,230,.35)';ctx.beginPath();ctx.moveTo(x,y-s*2);ctx.lineTo(x+s,y);ctx.lineTo(x,y+s*2);ctx.lineTo(x-s,y);ctx.fill();}
     ctx.fillStyle=th.far;ctx.beginPath();ctx.moveTo(0,0);
     for(let x=0;x<=VW+8;x+=8){const w=x+cam*0.3;const v=Math.max(0,Math.sin(w*0.05)*Math.sin(w*0.013));ctx.lineTo(x,30+v*90);}
     ctx.lineTo(VW,0);ctx.fill();
     hills(0.35,th.near,370,40,0.009);
+    if(lvl.pal==='rudnik'){// rudnik: drveni podupirači i fenjeri
+      for(let i=0;i<8;i++){const x=wrap(i*190-cam*0.5,VW+190)-95;ctx.fillStyle='#5a3c1e';ctx.fillRect(x-30,40,8,330);ctx.fillRect(x+30,40,8,330);ctx.fillRect(x-34,40,76,9);
+        ctx.strokeStyle='#2a1c10';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+4,49);ctx.lineTo(x+4,66);ctx.stroke();
+        ctx.fillStyle='rgba(255,200,90,'+(0.18+0.06*Math.sin(tick*0.1+i))+')';circ(ctx,x+4,74,22);ctx.fillStyle='#ffd23a';rr(ctx,x,66,8,11,2);ctx.fill();}
+    }
   }else if(lvl.theme==='nebo'){
     ctx.fillStyle='rgba(255,250,220,.8)';circ(ctx,VW*0.7,120,46);
     for(let i=0;i<6;i++){const span=VW+300;const x=wrap(i*260-cam*0.1,span)-150;puffy(x,60+(i*41)%110,0.8,'rgba(255,255,255,.6)');}
@@ -2191,6 +2304,11 @@ function drawBg(th){
   }else if(lvl.theme==='pustinja'){
     ctx.fillStyle='#fff4c8';circ(ctx,VW*0.75,90,42);
     hills(0.2,th.far,290,36,0.005);
+    if(lvl.pal==='hram'){// hram: piramide i stubovi u daljini
+      for(let i=0;i<5;i++){const x=wrap(i*330-cam*0.15,VW+330)-165,hh=110+hash(i,5)*60;ctx.fillStyle='#d98f56';ctx.beginPath();ctx.moveTo(x-hh,300);ctx.lineTo(x,300-hh);ctx.lineTo(x+hh,300);ctx.fill();
+        ctx.fillStyle='rgba(0,0,0,.1)';ctx.beginPath();ctx.moveTo(x,300-hh);ctx.lineTo(x+hh,300);ctx.lineTo(x+hh*0.3,300);ctx.fill();}
+      for(let i=0;i<7;i++){const x=wrap(i*150+40-cam*0.3,VW+150)-75;ctx.fillStyle='#efc88c';ctx.fillRect(x,250,14,90);ctx.fillRect(x-4,244,22,8);ctx.fillRect(x-4,336,22,6);ctx.fillStyle='rgba(0,0,0,.08)';ctx.fillRect(x+9,252,4,84);}
+    }
     for(let i=0;i<10;i++){const span=VW+300;const x=wrap(i*170-cam*0.42,span)-150;const h=34+hash(i,2)*40;ctx.fillStyle='#4f8a4a';
       rr(ctx,x,352-h,12,h,6);ctx.fill();rr(ctx,x-10,352-h*0.7,8,h*0.35,4);ctx.fill();ctx.fillRect(x-10,352-h*0.42,12,5);rr(ctx,x+14,352-h*0.85,8,h*0.4,4);ctx.fill();ctx.fillRect(x+10,352-h*0.5,12,5);}
     hills(0.45,th.near,358,20,0.012);
@@ -2204,19 +2322,23 @@ function drawBg(th){
     for(let i=0;i<45;i++){const x=wrap(i*53+Math.sin(tick*0.015+i)*25-cam*0.6,VW);const y=wrap(i*97+tick*(0.5+hash(i,4)),H);circ(ctx,x,y,1.2+hash(i,9)*1.6);}
   }else if(lvl.theme==='noc'){
     for(let i=0;i<60;i++){ctx.globalAlpha=0.4+0.6*Math.abs(Math.sin(tick*0.02+i));ctx.fillStyle='#fff';ctx.fillRect(wrap(i*71-cam*0.04,VW),(i*37)%230,2,2);}ctx.globalAlpha=1;
-    ctx.fillStyle='#f4f1d0';circ(ctx,VW*0.8,80,28);ctx.fillStyle='rgba(0,0,0,.08)';circ(ctx,VW*0.8-8,74,6);circ(ctx,VW*0.8+9,88,4);
+    ctx.fillStyle=th.moon||'#f4f1d0';circ(ctx,VW*0.8,80,28);ctx.fillStyle='rgba(0,0,0,.08)';circ(ctx,VW*0.8-8,74,6);circ(ctx,VW*0.8+9,88,4);
     const pines=(par,col,base,sp)=>{ctx.fillStyle=col;const span=VW+sp*3;for(let i=0;i<14;i++){const x=wrap(i*sp-cam*par,span)-sp;const h=90+hash(i,par*3)*90;
       for(let k=0;k<3;k++){const yy=base-h+k*h*0.28;const w=18+k*12;ctx.beginPath();ctx.moveTo(x,yy);ctx.lineTo(x-w,yy+h*0.42);ctx.lineTo(x+w,yy+h*0.42);ctx.fill();}ctx.fillRect(x-4,base-20,8,H);}};
     pines(0.22,th.far,330,70);pines(0.45,th.near,370,95);
+    if(lvl.pal==='ukleta'){// ukleta šuma: magla i oči koje trepću u mraku
+      for(let i=0;i<4;i++){ctx.fillStyle='rgba(180,255,210,'+(0.05+0.03*Math.sin(tick*0.01+i))+')';const yy=280+i*24;ctx.beginPath();ctx.moveTo(0,H);for(let x=0;x<=VW+8;x+=8)ctx.lineTo(x,yy+10*Math.sin((x+cam*0.3+tick*(0.4+i*0.2))*0.01+i));ctx.lineTo(VW,H);ctx.fill();}
+      for(let i=0;i<7;i++){const ph=(tick+i*97)%300;if(ph>260)continue;const x=wrap(i*157-cam*0.45,VW+100)-50,y=250+hash(i,3)*90;ctx.fillStyle='#d8ff5a';circ(ctx,x,y,2.2);circ(ctx,x+9,y,2.2);}
+    }
     for(let i=0;i<10;i++){ctx.globalAlpha=0.5+0.5*Math.sin(tick*0.05+i*2);ctx.fillStyle='#e8ff7a';circ(ctx,wrap(i*113+Math.sin(tick*0.01+i)*30-cam*0.7,VW),220+Math.sin(tick*0.02+i*3)*60,2);}ctx.globalAlpha=1;
   }else{
-    ctx.fillStyle='rgba(255,190,90,.75)';circ(ctx,VW*0.35,330,60);
+    ctx.fillStyle=th.sun||'rgba(255,190,90,.75)';circ(ctx,VW*0.35,330,60);
     const towers=(par,col,base,sp)=>{ctx.fillStyle=col;const span=VW+sp*4;
       for(let i=0;i<9;i++){const x=wrap(i*sp-cam*par,span)-sp;const w=40+hash(i,par)*40,h=80+hash(par,i)*120;
         ctx.fillRect(x,base-h,w,H);for(let k=0;k<w;k+=12)ctx.fillRect(x+k,base-h-8,7,8);
         ctx.fillRect(x-20,base-30,w+40,H);}};
     towers(0.2,th.far,300,170);towers(0.45,th.near,350,220);
-    for(let i=0;i<20;i++){const y=wrap(H-(tick*0.6+i*41)%H*1,H);const x=wrap(i*67+Math.sin(tick*0.02+i)*20-cam*0.5,VW);ctx.fillStyle='rgba(255,170,60,'+(0.3+0.4*hash(i,1))+')';ctx.fillRect(x,y,2,2);}
+    for(let i=0;i<20;i++){const y=wrap(H-(tick*0.6+i*41)%H*1,H);const x=wrap(i*67+Math.sin(tick*0.02+i)*20-cam*0.5,VW);ctx.fillStyle='rgba('+(th.ember||'255,170,60')+','+(0.3+0.4*hash(i,1))+')';ctx.fillRect(x,y,2,2);}
   }
 }
 
@@ -2388,6 +2510,44 @@ function drawEnemy(e){
     ctx.fillStyle='#ffd23a';circ(ctx,-2.2,0,1.7);circ(ctx,2.2,0,1.7);ctx.fillStyle='#1d1d26';circ(ctx,-2.2+e.face*0.5,0,0.8);circ(ctx,2.2+e.face*0.5,0,0.8);
     ctx.fillStyle='#fff';ctx.fillRect(-1.6,3.2,1.1,1.6);ctx.fillRect(0.5,3.2,1.1,1.6);
     ctx.restore();
+  }else if(e.type==='zaba'){
+    // žaba: čuči na zemlji, u skoku se izduži
+    const cx=x+12,by=y+e.h,air=!e.ground,sq=air?0:Math.max(0,(e.jt-80)/15)*2;
+    ctx.save();ctx.translate(cx,by);ctx.scale(f,1);
+    if(e.dead){ctx.fillStyle='#4f9a3a';ell(ctx,0,-3,12,4);ctx.fillStyle='#1a1a24';ctx.fillRect(-5,-5,3,1.5);ctx.fillRect(2,-5,3,1.5);ctx.restore();return;}
+    ctx.fillStyle='#3d7f2c';
+    if(air){ctx.fillRect(-11,-6,5,3);ctx.fillRect(-14,-4,5,3);}else{ell(ctx,-7,-3,6,3.5);ell(ctx,7,-3,5,3);}
+    ctx.fillStyle='#5cb544';ell(ctx,0,-8-(air?3:0)+sq*0.5,11,8-sq*0.6+(air?1.5:0));
+    ctx.fillStyle='#d9f2a8';ell(ctx,3,-5-(air?3:0),6,3.5);
+    ctx.fillStyle='#4a9e36';for(const k of [-6,-1])circ(ctx,k,-11-(air?3:0),1.5);
+    const ey=-15-(air?3:0)+sq*0.4;
+    ctx.fillStyle='#5cb544';circ(ctx,-1,ey,4.2);circ(ctx,6,ey,4.2);
+    ctx.fillStyle='#ffffff';circ(ctx,-1,ey,3);circ(ctx,6,ey,3);ctx.fillStyle='#1d1d26';circ(ctx,0,ey,1.5);circ(ctx,7,ey,1.5);
+    ctx.strokeStyle='#2a5a20';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(3,-8-(air?3:0));ctx.quadraticCurveTo(7,-6-(air?3:0),10,-8-(air?3:0));ctx.stroke();
+    ctx.restore();
+  }else if(e.type==='pauk'){
+    // pauk na niti
+    const cx=x+12,cy=y+9,top=lvl.theme==='pecina'?T:0,lg=Math.sin(e.t*0.3)*1.5;
+    if(!e.dead){ctx.strokeStyle='rgba(235,235,250,.75)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx,top);ctx.lineTo(cx,cy-6);ctx.stroke();}
+    ctx.save();ctx.translate(cx,cy);if(e.dead)ctx.rotate(Math.PI);
+    ctx.strokeStyle='#2a1c3b';ctx.lineWidth=2;
+    for(const sd of [-1,1])for(let i=0;i<4;i++){const a=-0.6+i*0.4,ll=(i===0||i===3?10:12);ctx.beginPath();ctx.moveTo(sd*3,0);ctx.lineTo(sd*(6+Math.cos(a)*5),-4+i*2+(i%2?lg:-lg));ctx.lineTo(sd*ll,3+i*2.5+(i%2?-lg:lg));ctx.stroke();}
+    ctx.fillStyle='#3d2a55';ell(ctx,0,-2,7,6.5);ctx.fillStyle='#5a3f7a';ell(ctx,0,4,5.5,4.5);
+    ctx.fillStyle='#ffd23a';ctx.beginPath();ctx.moveTo(-2,-5);ctx.lineTo(0,-1);ctx.lineTo(2,-5);ctx.fill();
+    ctx.fillStyle='#ff4a5a';circ(ctx,-2.2,3.2,1.6);circ(ctx,2.2,3.2,1.6);circ(ctx,-0.8,5.2,0.9);circ(ctx,0.8,5.2,0.9);
+    ctx.fillStyle='#fff';ctx.fillRect(-1.6,7.5,1,2);ctx.fillRect(0.6,7.5,1,2);
+    ctx.restore();
+  }else if(e.type==='oklop'){
+    // oklopni goblin: goblin sa kacigom i grudnim oklopom
+    drawEnemy({type:'buba',x:e.x,y:e.y+e.h-20,w:24,h:20,face:f,t:e.t,dead:e.dead,tint:e.arm>0?'#4f8f6a':'#9ccf5a'});
+    if(e.dead||!(e.arm>0))return;
+    const cx0=x+12,by=y+e.h,bb=Math.abs(Math.sin(e.t*0.25))*1.5;
+    ctx.save();ctx.translate(cx0,by-bb);if(f<0)ctx.scale(-1,1);
+    ctx.fillStyle='#9aa3b5';rr(ctx,-8,-14,16,9,3);ctx.fill();ctx.fillStyle='#c9ced8';ctx.fillRect(-7,-13,14,2);ctx.fillStyle='#6f788a';ctx.fillRect(-1,-14,2,9);
+    ctx.fillStyle='#aab3c4';ctx.beginPath();ctx.moveTo(-10,-21);ctx.quadraticCurveTo(-10,-32,1,-32);ctx.quadraticCurveTo(11,-32,10,-21);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#dfe4ee';ctx.fillRect(-7,-29,8,2);ctx.fillStyle='#7a8396';ctx.fillRect(-10,-22,20,2.5);ctx.fillRect(4,-22,2.5,7);
+    ctx.fillStyle='#d0413f';ctx.beginPath();ctx.moveTo(-1,-32);ctx.quadraticCurveTo(-8,-38,-13,-33);ctx.quadraticCurveTo(-7,-34,-2,-29);ctx.fill();
+    ctx.restore();
   }else{
     // small dragon
     const fl=Math.sin(e.t*0.35),cx=x+13,cy=y+10,F=f>0?1:-1;
@@ -2469,9 +2629,10 @@ function drawDeco(d){
     ctx.fillStyle='#3a2414';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,x+16,gy-36.5);ctx.textBaseline='alphabetic';
   }else if(d.type==='tree'){
     ctx.fillStyle='#7a4e2a';ctx.fillRect(x+12,gy-50,9,50);
-    ctx.fillStyle='#2f8a2a';circ(ctx,x+16,gy-62,22);circ(ctx,x+2,gy-48,15);circ(ctx,x+30,gy-48,15);
-    ctx.fillStyle='#52c043';circ(ctx,x+10,gy-68,10);circ(ctx,x+24,gy-56,8);
-    ctx.fillStyle='#e23b3b';circ(ctx,x+6,gy-52,3);circ(ctx,x+26,gy-66,3);circ(ctx,x+18,gy-46,3);
+    const bl=lvl.pal==='prolece';
+    ctx.fillStyle=bl?'#e872a6':'#2f8a2a';circ(ctx,x+16,gy-62,22);circ(ctx,x+2,gy-48,15);circ(ctx,x+30,gy-48,15);
+    ctx.fillStyle=bl?'#ffb6d5':'#52c043';circ(ctx,x+10,gy-68,10);circ(ctx,x+24,gy-56,8);
+    ctx.fillStyle=bl?'#ffffff':'#e23b3b';circ(ctx,x+6,gy-52,3);circ(ctx,x+26,gy-66,3);circ(ctx,x+18,gy-46,3);
   }else if(d.type==='bush'){
     ctx.fillStyle='#2f8a2a';circ(ctx,x+6,gy-8,10);circ(ctx,x+20,gy-12,13);circ(ctx,x+34,gy-8,10);
     ctx.fillStyle='#ffffff';circ(ctx,x+12,gy-14,2);circ(ctx,x+26,gy-18,2);ctx.fillStyle='#ffd75e';circ(ctx,x+12,gy-14,.9);circ(ctx,x+26,gy-18,.9);
@@ -2544,13 +2705,14 @@ function drawFire(f){
   ctx.fillStyle='#ffd23a';circ(ctx,f.x+1,f.y-1,4.2);ctx.fillStyle='#fff6c2';circ(ctx,f.x+1.5,f.y-1.5,1.8);
 }
 const BOSS3={"#1d1d26": "#142119", "#5b1414": "#1d1e68", "#6d1f4f": "#003e69", "#8a2222": "#30309e", "#9a2f6e": "#015896", "#b8322f": "#4643d2", "#d0413f": "#5654ec", "#e8b04a": "#ff8dff", "#f6e7b8": "#ffd6ff", "#ffd23a": "#ff9cff", "#ffd9a0": "#ffc7ff", "#ffffff": "#ffffff", "rgba(255,154,46,.8)": "rgba(255,123,255,.8)"};// boje Zmajevice (bez ctx.filter, koji je spor na telefonima)
+const BOSS4={"#1d1d26":"#1a1006","#5b1414":"#123a1a","#6d1f4f":"#1f4a2a","#8a2222":"#2a5a2e","#9a2f6e":"#2f6e3a","#b8322f":"#3a7a3a","#d0413f":"#4f9a44","#e8b04a":"#c9e86a","#f6e7b8":"#f3f0d0","#ffd23a":"#ffb23a","#ffd9a0":"#d9f0a0","#ffffff":"#fffbe0","rgba(255,154,46,.8)":"rgba(170,255,90,.85)"};// boje Troglave aždaje
 function drawBoss(b){
   if(b.dead&&b.deadT>70)return;
   const fl=Math.sin(b.t*0.12),walk=Math.abs(b.vx)>0.2;
   ctx.save();ctx.translate(b.x+b.w/2,b.y+b.h);
   if(b.dead){ctx.globalAlpha=Math.max(0,1-b.deadT/70);ctx.translate(0,b.deadT*0.6);}
   if(b.hitT>0&&tick%6<3)ctx.globalAlpha*=0.45;
-  const Q=b.lv===3?(c=>BOSS3[c]||c):(c=>c);
+  const Q=b.lv===4?(c=>BOSS4[c]||c):b.lv===3?(c=>BOSS3[c]||c):(c=>c);
   ctx.scale(b.face*2.6,2.6);
   // rep
   ctx.fillStyle=Q('#b8322f');ctx.beginPath();ctx.moveTo(-10,-10);ctx.quadraticCurveTo(-22,-7,-26,-16+fl);ctx.quadraticCurveTo(-19,-11,-9,-15);ctx.fill();
@@ -2566,7 +2728,8 @@ function drawBoss(b){
   ctx.fillStyle=Q('#ffd9a0');ell(ctx,2,-11,7.5,4.5);
   ctx.fillStyle=Q('#e8b04a');for(let k=-1;k<=5;k+=3)ctx.fillRect(k-1,-13,2.5,0.8);
   ctx.fillStyle=Q('#ffd23a');for(let k=-9;k<=3;k+=4){ctx.beginPath();ctx.moveTo(k-2,-21.5);ctx.lineTo(k,-26);ctx.lineTo(k+2,-21.5);ctx.fill();}
-  // vrat i glava
+  // vrat i glava (Troglava aždaja ima još dve glave iza prve)
+  const head=()=>{
   ctx.fillStyle=Q('#d0413f');ctx.beginPath();ctx.moveTo(5,-19);ctx.lineTo(11,-27);ctx.lineTo(15,-22);ctx.lineTo(9,-13);ctx.fill();
   ell(ctx,14,-26,7.5,6);ctx.fillRect(14,-28,8,6);ell(ctx,21.5,-25,2.5,3);
   ctx.fillStyle=Q('#f6e7b8');ctx.beginPath();ctx.moveTo(10,-31);ctx.lineTo(7,-37);ctx.lineTo(13,-32);ctx.fill();ctx.beginPath();ctx.moveTo(14,-32);ctx.lineTo(14,-38);ctx.lineTo(17,-31);ctx.fill();
@@ -2576,12 +2739,15 @@ function drawBoss(b){
   if(b.fireT>0){ctx.fillStyle=Q('#5b1414');ctx.beginPath();ctx.moveTo(15,-23);ctx.lineTo(24,-24);ctx.lineTo(23,-19);ctx.closePath();ctx.fill();
     ctx.fillStyle=Q('rgba(255,154,46,.8)');circ(ctx,25+Math.sin(tick)*1,-22,2.5);}
   else{ctx.fillStyle=Q('#f6e7b8');ctx.fillRect(17,-23,1,1.4);ctx.fillRect(20,-23,1,1.4);}
+  };
+  if(b.lv===4){for(const [ox,oy,r] of [[-4,-15,-0.6],[-11,-4,-0.12]]){ctx.save();ctx.translate(5+ox,-19+oy);ctx.rotate(r+Math.sin(b.t*0.07+ox)*0.06);ctx.translate(-5,19);head();ctx.restore();}}
+  head();
   // prednje krilo
   ctx.fillStyle=Q('#9a2f6e');ctx.beginPath();ctx.moveTo(-1,-17);ctx.lineTo(-9,-33-fl*6);ctx.lineTo(-4,-27);ctx.lineTo(3,-36-fl*7);ctx.lineTo(6,-18);ctx.fill();
   ctx.restore();
   if(!b.dead){// srca iznad zmaja
     ctx.font='900 18px "Rubik",sans-serif';ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='rgba(20,24,51,.85)';
-    for(let i=0;i<b.max;i++){const x=b.x+b.w/2+(i-(b.max-1)/2)*20,y=b.y-46;ctx.strokeText('♥',x,y);ctx.fillStyle=i<b.hp?'#ff5a7a':'#3a3f5a';ctx.fillText('♥',x,y);}
+    for(let i=0;i<b.max;i++){const x=b.x+b.w/2+(i-(b.max-1)/2)*20,y=b.y-(b.lv===4?78:46);ctx.strokeText('♥',x,y);ctx.fillStyle=i<b.hp?'#ff5a7a':'#3a3f5a';ctx.fillText('♥',x,y);}
   }
 }
 function render(){
