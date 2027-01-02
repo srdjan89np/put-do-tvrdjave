@@ -10,10 +10,16 @@ trap 'rm -rf "$TMP"' EXIT
 
 mkdir -p "$OUT"
 # Fajlovi fontova iz repozitorijuma fontsource/font-files na GitHub-u (samo potrebni fajlovi).
-git clone -q --depth 1 --filter=blob:none --sparse https://github.com/fontsource/font-files.git "$TMP/ff"
+# Zakucana verzija repozitorijuma (pre preuređenja fontsource-a krajem decembra 2026),
+# da build ne zavisi od promena u tuđem repozitorijumu.
+FF_REV=09c7a07e29aa855787e614f3a5893376caaeecfd
+git init -q "$TMP/ff"
+git -C "$TMP/ff" remote add origin https://github.com/fontsource/font-files.git
 git -C "$TMP/ff" sparse-checkout set --no-cone \
   '/fonts/google/rubik/files/rubik-*-[789]00-normal.woff2' \
   '/fonts/google/nunito/files/nunito-*-[689]00-normal.woff2'
+git -C "$TMP/ff" fetch -q --depth 1 --filter=blob:none origin "$FF_REV"
+git -C "$TMP/ff" checkout -q FETCH_HEAD
 mkdir -p "$TMP/rubik" "$TMP/nunito"
 ln -s "$TMP/ff/fonts/google/rubik/files" "$TMP/rubik/files"
 ln -s "$TMP/ff/fonts/google/nunito/files" "$TMP/nunito/files"
